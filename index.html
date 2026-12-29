@@ -3,167 +3,317 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#4338ca">
-<title>StudyAI - Your Personal AI Tutor</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="StudyAI - Your Personal AI Study Assistant">
+<title>StudyAI - Premium AI Learning Assistant</title>
 
 <style>
+:root{
+--bg:#f4f6fc;
+--card:#ffffff;
+--text:#17213b;
+--muted:#68748c;
+--primary:#5145e5;
+--border:#e4e8f2;
+--soft:#eef0ff;
+--shadow:0 8px 30px rgba(30,40,90,.07);
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
 
 body{
 font-family:Arial,sans-serif;
-background:#f4f6fc;
-color:#18213b;
+background:var(--bg);
+color:var(--text);
 min-height:100vh;
 transition:.2s;
 }
 
-header{
-background:linear-gradient(120deg,#4338ca,#0f766e);
-color:white;
-padding:25px 15px;
-text-align:center;
+body.dark{
+--bg:#0c1224;
+--card:#18223a;
+--text:#f1f5ff;
+--muted:#aab6ce;
+--border:#33415f;
+--soft:#29345a;
+--shadow:0 8px 30px rgba(0,0,0,.2);
 }
 
-header h1{font-size:30px;margin-bottom:8px}
-header p{font-size:14px;line-height:1.6}
+header{
+background:linear-gradient(125deg,#29228f,#5145e5,#087c79);
+color:white;
+padding:20px 16px 45px;
+}
+
+.topbar{
+max-width:1000px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo{
+width:43px;
+height:43px;
+border-radius:13px;
+background:#ffffff24;
+display:grid;
+place-items:center;
+font-size:25px;
+}
+
+.brand h2{font-size:22px}
+.brand small{font-size:10px;letter-spacing:1px}
+
+.top-actions button{
+background:#ffffff20;
+color:white;
+padding:10px 13px;
+}
+
+.hero{
+max-width:1000px;
+margin:38px auto 0;
+}
+
+.hero h1{
+font-size:clamp(28px,6vw,43px);
+line-height:1.2;
+margin-bottom:12px;
+}
+
+.hero p{
+color:#e0e7ff;
+font-size:14px;
+line-height:1.8;
+}
 
 .container{
-max-width:780px;
-margin:22px auto;
+max-width:850px;
+margin:-22px auto 0;
 padding:12px;
+position:relative;
 }
 
 .card{
-background:white;
-padding:20px;
-border-radius:16px;
-margin-bottom:16px;
-box-shadow:0 3px 15px #0000000c;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:18px;
+padding:22px;
+margin-bottom:17px;
+box-shadow:var(--shadow);
 }
 
-h2{font-size:19px;margin-bottom:15px}
+.card h2{
+font-size:19px;
+margin-bottom:18px;
+}
+
+.subtitle{
+color:var(--muted);
+font-size:13px;
+line-height:1.7;
+margin-top:-10px;
+margin-bottom:15px;
+}
 
 label{
 display:block;
+font-size:13px;
 font-weight:bold;
-font-size:14px;
-margin:14px 0 7px;
+margin:15px 0 7px;
 }
 
-select,textarea,input{
+select,input,textarea{
 width:100%;
-padding:12px;
-border:1px solid #d9def0;
-border-radius:9px;
-font-size:15px;
-background:white;
-color:inherit;
-}
-
-textarea{min-height:130px;resize:vertical}
-
-button{
-border:none;
-padding:12px 16px;
-border-radius:9px;
+padding:13px;
+border:1px solid var(--border);
+border-radius:10px;
+background:var(--card);
+color:var(--text);
 font-size:14px;
-font-weight:bold;
-cursor:pointer;
+outline:none;
 }
 
-button:disabled{opacity:.6;cursor:not-allowed}
+select:focus,input:focus,textarea:focus{
+border-color:var(--primary);
+}
+
+textarea{
+min-height:145px;
+resize:vertical;
+line-height:1.7;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+#marksGroup{display:none}
 
 .primary{
 width:100%;
-background:linear-gradient(120deg,#4338ca,#0f766e);
+padding:15px;
+background:linear-gradient(120deg,#5145e5,#087c79);
 color:white;
-margin-top:16px;
+font-size:15px;
+margin-top:18px;
 }
 
-.secondary{background:#eceeff;color:#4338ca}
+button{
+border:none;
+border-radius:10px;
+padding:12px 15px;
+font-weight:bold;
+font-size:13px;
+cursor:pointer;
+}
+
+button:disabled{
+opacity:.6;
+cursor:not-allowed;
+}
+
+.secondary{
+background:var(--soft);
+color:var(--primary);
+}
 
 .actions{
 display:flex;
-gap:8px;
 flex-wrap:wrap;
-margin-top:12px;
+gap:10px;
+margin-top:15px;
 }
 
 .actions button{flex:1}
 
-.info{
-background:#eef2ff;
-padding:13px;
-border-radius:10px;
-color:#4338ca;
-font-size:13px;
+#preview{
+display:none;
+max-width:100%;
+max-height:230px;
+object-fit:contain;
 margin-top:12px;
-line-height:1.6;
+border-radius:12px;
 }
 
-#preview{
-max-width:100%;
-max-height:200px;
-display:none;
-margin-top:12px;
+.info{
+padding:13px;
 border-radius:10px;
+background:var(--soft);
+color:var(--primary);
+font-size:12px;
+line-height:1.7;
+margin-top:14px;
 }
 
 #message{
-margin-top:12px;
-font-size:14px;
-line-height:1.6;
-}
-
-#answer{
-white-space:pre-wrap;
+font-size:13px;
+line-height:1.7;
+margin-top:13px;
 overflow-wrap:anywhere;
-line-height:1.8;
-font-size:15px;
 }
 
 .answer-card{display:none}
 
+#answer{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+font-size:15px;
+line-height:1.9;
+}
+
+.answer-heading{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:17px;
+}
+
+.answer-icon{
+width:38px;
+height:38px;
+background:var(--soft);
+border-radius:11px;
+display:grid;
+place-items:center;
+}
+
+#answer pre{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+}
+
 footer{
 text-align:center;
 padding:25px;
-color:#68718a;
-font-size:13px;
+color:var(--muted);
+font-size:12px;
+line-height:1.8;
 }
 
-.dark{background:#101629;color:#edf0ff}
-.dark .card{background:#1b2540}
-.dark select,.dark textarea,.dark input{
-background:#25304c;
-color:white;
-border-color:#46516e;
+@media(max-width:550px){
+.card{padding:17px}
+.grid{grid-template-columns:1fr}
+.hero{margin-top:30px}
+.top-actions button{padding:9px}
 }
-.dark .info{background:#25304c;color:#c7d2fe}
-.dark .secondary{background:#303c60;color:white}
 
-@media(max-width:480px){
-header h1{font-size:25px}
-.container{padding:10px}
-}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>🎓 StudyAI</h1>
-<p>Your Personal AI Homework Assistant</p>
-<p>Learn Smarter • Solve Faster • Understand Better</p>
+
+<div class="topbar">
+
+<div class="brand">
+<div class="logo">🎓</div>
+<div>
+<h2>StudyAI</h2>
+<small>PREMIUM AI LEARNING</small>
+</div>
+</div>
+
+<div class="top-actions">
+<button id="theme">🌙</button>
+</div>
+
+</div>
+
+<div class="hero">
+<h1>Learn Smarter.<br>Achieve More.</h1>
+<p>Your Personal AI Study Assistant.<br>
+Ask questions, solve problems and understand anything.</p>
+</div>
+
 </header>
 
 <main class="container">
 
 <section class="card">
 
-<h2>📚 Ask Your Question</h2>
+<h2>✨ AI Study Assistant</h2>
 
-<label for="subject">Choose Subject</label>
+<p class="subtitle">
+Customize your answer and get intelligent educational support.
+</p>
+
+<div class="grid">
+
+<div>
+<label for="subject">📚 Subject</label>
 <select id="subject">
 <option>Mathematics</option>
 <option>Physics</option>
@@ -178,8 +328,23 @@ header h1{font-size:25px}
 <option>General Knowledge</option>
 <option>Other Subjects</option>
 </select>
+</div>
 
-<label for="language">Answer Language</label>
+<div>
+<label for="level">🎓 Education Level</label>
+<select id="level">
+<option>Primary School</option>
+<option>Class 6-8</option>
+<option selected>Class 9-10</option>
+<option>Class 11-12</option>
+<option>Undergraduate</option>
+<option>Postgraduate</option>
+<option>Competitive Examination</option>
+</select>
+</div>
+
+<div>
+<label for="language">🌐 Answer Language</label>
 <select id="language">
 <option>Auto Detect</option>
 <option selected>Bengali</option>
@@ -209,49 +374,76 @@ header h1{font-size:25px}
 <option>Indonesian</option>
 <option>Turkish</option>
 </select>
+</div>
 
-<label for="level">Education Level</label>
-<select id="level">
-<option>Primary School</option>
-<option>Class 6-8</option>
-<option selected>Class 9-10</option>
-<option>Class 11-12</option>
-<option>Undergraduate</option>
-<option>Postgraduate</option>
-<option>Competitive Examination</option>
+<div>
+<label for="format">📝 Answer Format</label>
+<select id="format">
+<option value="Auto">Auto</option>
+<option value="Short Answer">Short Answer</option>
+<option value="Detailed Answer">Detailed Answer</option>
+<option value="Step-by-Step">Step-by-Step</option>
+<option value="Exam Answer">Exam Answer</option>
+<option value="MCQ">MCQ</option>
+<option value="Table">Table</option>
+<option value="Bullet Points">Bullet Points</option>
+<option value="Notes">Notes</option>
+<option value="Formula / Math">Formula / Math</option>
+<option value="Code">Code</option>
 </select>
+</div>
 
-<label for="question">Your Question</label>
+</div>
+
+<div id="marksGroup">
+<label for="marks">🎯 Exam Marks</label>
+<select id="marks">
+<option value="1">1 Mark</option>
+<option value="2">2 Marks</option>
+<option value="5" selected>5 Marks</option>
+<option value="10">10 Marks</option>
+</select>
+</div>
+
+<label for="question">✍️ Your Question</label>
+
 <textarea id="question"
 placeholder="Type your question here..."></textarea>
 
-<label for="image">Upload Question Image</label>
+<label for="image">📷 Upload Question Image</label>
+
 <input type="file" id="image"
-accept="image/png,image/jpeg,image/webp">
+accept="image/jpeg,image/png,image/webp">
 
 <img id="preview" alt="Question preview">
 
 <button class="primary" id="solve">
-✨ Solve My Question
+✨ Generate AI Answer
 </button>
 
 <div id="message" role="status" aria-live="polite"></div>
 
 <div class="info">
-💡 Write your question clearly or upload a question image.
+💡 Tip: Choose your subject, education level, language and answer format for a more relevant response.
 </div>
 
 </section>
 
 <section class="card answer-card" id="answerCard">
 
-<h2>🤖 StudyAI Answer</h2>
+<div class="answer-heading">
+<div class="answer-icon">🤖</div>
+<div>
+<h2 style="margin:0">StudyAI Answer</h2>
+<small style="color:var(--muted)">Your AI-generated solution</small>
+</div>
+</div>
 
 <div id="answer"></div>
 
 <div class="actions">
 <button class="secondary" id="copy">📋 Copy Answer</button>
-<button class="secondary" id="clearAnswer">🗑️ Clear Answer</button>
+<button class="secondary" id="clearAnswer">🗑️ Clear</button>
 </div>
 
 </section>
@@ -261,8 +453,8 @@ accept="image/png,image/jpeg,image/webp">
 <h2>⚙️ Settings</h2>
 
 <div class="actions">
-<button class="secondary" id="theme">🌙 Dark Mode</button>
-<button class="secondary" id="clear">🗑️ Clear Question</button>
+<button class="secondary" id="clear">Clear Question</button>
+<button class="secondary" id="reset">Reset Settings</button>
 </div>
 
 </section>
@@ -271,22 +463,20 @@ accept="image/png,image/jpeg,image/webp">
 
 <h2>⭐ About StudyAI</h2>
 
-<p>
-StudyAI is an AI-powered educational assistant
-designed to help students understand difficult
-questions in multiple subjects and languages.
+<p style="font-size:14px;line-height:1.9;color:var(--muted)">
+StudyAI is your personal AI-powered learning assistant.
+Get educational explanations, exam-oriented answers,
+step-by-step solutions and study notes across multiple
+subjects and languages.
 </p>
-
-<br>
-
-<p>Learn smarter, solve faster and understand better.</p>
 
 </section>
 
 </main>
 
 <footer>
-© 2026 StudyAI | Learn Without Limits
+<strong>StudyAI</strong> — Learn Without Limits.<br>
+© 2026 StudyAI. All Rights Reserved.
 </footer>
 
 <script>
@@ -296,60 +486,75 @@ questions in multiple subjects and languages.
 const API_URL =
 "https://studyaibackend.hridayroy1002.workers.dev/api/chat";
 
-const question = document.getElementById("question");
-const message = document.getElementById("message");
-const imageInput = document.getElementById("image");
-const preview = document.getElementById("preview");
-const answer = document.getElementById("answer");
-const answerCard = document.getElementById("answerCard");
-const solveButton = document.getElementById("solve");
+const $ = id => document.getElementById(id);
+
+const question = $("question");
+const message = $("message");
+const imageInput = $("image");
+const preview = $("preview");
+const answer = $("answer");
+const answerCard = $("answerCard");
+const solveButton = $("solve");
 
 let selectedFile = null;
 let previewURL = null;
 
 function showMessage(text,success=false){
-message.textContent = text;
-message.style.color = success ? "#16803c" : "#b42318";
+
+message.textContent=text;
+
+message.style.color=success
+?"#16803c":"#dc3545";
+
 }
+
+$("format").addEventListener("change",()=>{
+
+$("marksGroup").style.display =
+$("format").value==="Exam Answer"
+?"block":"none";
+
+});
 
 imageInput.addEventListener("change",()=>{
 
-const file = imageInput.files[0];
+const file=imageInput.files[0];
 
 if(!file){
-selectedFile = null;
-preview.style.display = "none";
+selectedFile=null;
+preview.style.display="none";
 return;
 }
 
-const allowedTypes = [
+const allowed=[
 "image/jpeg",
 "image/png",
 "image/webp"
 ];
 
-if(!allowedTypes.includes(file.type) ||
-file.size > 3.5*1024*1024){
+if(!allowed.includes(file.type) ||
+file.size>3.5*1024*1024){
 
-showMessage("Choose JPEG, PNG or WEBP image up to 3.5 MB.");
+showMessage("Please select JPEG, PNG or WEBP image up to 3.5 MB.");
 
-imageInput.value = "";
-selectedFile = null;
-preview.style.display = "none";
+imageInput.value="";
+selectedFile=null;
+preview.style.display="none";
 return;
+
 }
 
-selectedFile = file;
+selectedFile=file;
 
 if(previewURL){
 URL.revokeObjectURL(previewURL);
 }
 
-previewURL = URL.createObjectURL(file);
-preview.src = previewURL;
-preview.style.display = "block";
+previewURL=URL.createObjectURL(file);
+preview.src=previewURL;
+preview.style.display="block";
 
-message.textContent = "";
+message.textContent="";
 
 });
 
@@ -357,14 +562,14 @@ function fileToBase64(file){
 
 return new Promise((resolve,reject)=>{
 
-const reader = new FileReader();
+const reader=new FileReader();
 
-reader.onload = ()=>{
+reader.onload=()=>{
 resolve(String(reader.result).split(",")[1]);
 };
 
-reader.onerror = ()=>{
-reject(new Error("Could not read image."));
+reader.onerror=()=>{
+reject(new Error("Unable to read image."));
 };
 
 reader.readAsDataURL(file);
@@ -373,96 +578,164 @@ reader.readAsDataURL(file);
 
 }
 
-solveButton.addEventListener("click",async()=>{
+function createInstructions(format,marks){
 
-const text = question.value.trim();
+const prompts={
 
-if(!text && !selectedFile){
+"Auto":
+"Automatically choose the most suitable format.",
+
+"Short Answer":
+"Give a short, accurate and direct answer.",
+
+"Detailed Answer":
+"Provide a detailed, well-structured explanation with examples.",
+
+"Step-by-Step":
+"Explain the solution step by step with clear reasoning.",
+
+"Exam Answer":
+"Write an exam-oriented answer suitable for exactly "+marks+
+" marks. Use appropriate length, headings and important points.",
+
+"MCQ":
+"If asked to solve an MCQ, give the correct option and explanation. If asked to create MCQs, provide four options and mark the correct answer.",
+
+"Table":
+"Present information in a well-organized table whenever suitable.",
+
+"Bullet Points":
+"Organize the answer into clear bullet points.",
+
+"Notes":
+"Create structured study notes with headings, definitions and key points.",
+
+"Formula / Math":
+"Focus on formulas, equations, calculations and mathematical explanations.",
+
+"Code":
+"Provide accurate, readable code and a short explanation."
+
+};
+
+return prompts[format]||prompts.Auto;
+
+}
+
+$("solve").addEventListener("click",async()=>{
+
+const text=question.value.trim();
+
+if(!text&&!selectedFile){
 showMessage("Please enter a question or upload an image.");
 return;
 }
 
-solveButton.disabled = true;
-solveButton.textContent = "⏳ AI is Thinking...";
+solveButton.disabled=true;
+solveButton.textContent="⏳ Generating...";
 
-message.style.color = "#4338ca";
-message.textContent = "Connecting to StudyAI...";
+showMessage("StudyAI is preparing your answer...",true);
 
-answerCard.style.display = "block";
-answer.textContent = "Generating your answer...";
+answerCard.style.display="block";
+answer.textContent="Please wait. AI is thinking...";
 
 try{
 
-const subject = document.getElementById("subject").value;
-const language = document.getElementById("language").value;
-const level = document.getElementById("level").value;
+const subject=$("subject").value;
+const level=$("level").value;
+const language=$("language").value;
+const format=$("format").value;
+const marks=$("marks").value;
 
-let imageData = null;
+let imageData=null;
 
 if(selectedFile){
-imageData = await fileToBase64(selectedFile);
+imageData=await fileToBase64(selectedFile);
 }
 
-const payload = {
+const payload={
 
 message:
-"Subject: " + subject +
-"\nEducation level: " + level +
-"\nStudent question: " + (text || "Solve the uploaded question."),
+
+"Subject: "+subject+
+"\nEducation Level: "+level+
+"\nAnswer Language: "+language+
+"\nAnswer Format: "+format+
+"\nInstructions: "+createInstructions(format,marks)+
+(format==="Exam Answer"?
+"\nMarks: "+marks:"")+
+"\nStudent Question: "+(text||"Solve the uploaded question.")+
+"\n\nRespond in the requested language. Follow the selected format accurately. Give educationally appropriate, accurate answers.",
 
 language:language,
+educationLevel:level,
+answerFormat:format,
+marks:format==="Exam Answer"?Number(marks):null,
 
-...(selectedFile ? {
+...(selectedFile?{
 image:{
 mimeType:selectedFile.type,
 data:imageData
 }
-} : {})
+}:{})
 
 };
 
-const response = await fetch(API_URL,{
+const response=await fetch(API_URL,{
+
 method:"POST",
+
 headers:{
 "Content-Type":"application/json"
 },
+
 body:JSON.stringify(payload)
+
 });
 
-const result = await response.json();
+let result;
 
-if(!response.ok || !result.success){
-throw new Error(result.error || "AI service unavailable.");
+try{
+result=await response.json();
+}catch(e){
+throw new Error("Invalid server response.");
 }
 
-if(typeof result.answer !== "string" || !result.answer.trim()){
-throw new Error("AI returned an empty answer.");
+if(!response.ok||!result.success){
+throw new Error(result.error||"AI service unavailable.");
 }
 
-answer.textContent = result.answer;
+if(typeof result.answer!=="string"||
+!result.answer.trim()){
+throw new Error("Empty AI response.");
+}
 
-showMessage("✅ Answer generated successfully!",true);
+answer.textContent=result.answer;
+
+showMessage("✅ Your answer is ready!",true);
 
 }catch(error){
 
-answer.textContent = "";
+answer.textContent="";
 
-showMessage(
-"Error: " + (error.message || "Something went wrong.")
-);
+showMessage("Error: "+(error.message||"Something went wrong."));
 
 }finally{
 
-solveButton.disabled = false;
-solveButton.textContent = "✨ Solve My Question";
+solveButton.disabled=false;
+solveButton.textContent="✨ Generate AI Answer";
 
 }
 
 });
 
-document.getElementById("copy").addEventListener("click",async()=>{
+$("copy").addEventListener("click",async()=>{
 
 try{
+
+if(!answer.textContent.trim()){
+throw new Error("No answer to copy.");
+}
 
 await navigator.clipboard.writeText(answer.textContent);
 
@@ -470,39 +743,60 @@ showMessage("Answer copied successfully!",true);
 
 }catch(error){
 
-showMessage("Copy is unavailable. Please select and copy the answer.");
+showMessage("Copy unavailable. Please select and copy manually.");
 
 }
 
 });
 
-document.getElementById("clearAnswer").addEventListener("click",()=>{
+$("clearAnswer").addEventListener("click",()=>{
 
-answer.textContent = "";
-answerCard.style.display = "none";
+answer.textContent="";
+answerCard.style.display="none";
+message.textContent="";
 
 });
 
-document.getElementById("clear").addEventListener("click",()=>{
+function clearQuestion(){
 
-question.value = "";
-imageInput.value = "";
-selectedFile = null;
+question.value="";
+imageInput.value="";
+selectedFile=null;
 
-preview.style.display = "none";
+preview.style.display="none";
 
 if(previewURL){
 URL.revokeObjectURL(previewURL);
-previewURL = null;
+previewURL=null;
 }
 
-message.textContent = "";
+message.textContent="";
+
+}
+
+$("clear").addEventListener("click",clearQuestion);
+
+$("reset").addEventListener("click",()=>{
+
+$("subject").value="Mathematics";
+$("level").value="Class 9-10";
+$("language").value="Bengali";
+$("format").value="Auto";
+$("marks").value="5";
+
+$("marksGroup").style.display="none";
+
+clearQuestion();
 
 });
 
-document.getElementById("theme").addEventListener("click",()=>{
+$("theme").addEventListener("click",()=>{
 
 document.body.classList.toggle("dark");
+
+const dark=document.body.classList.contains("dark");
+
+$("theme").textContent=dark?"☀️":"🌙";
 
 });
 
