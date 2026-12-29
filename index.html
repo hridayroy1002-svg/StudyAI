@@ -4,170 +4,147 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4338ca">
 <title>StudyAI - Your Personal AI Tutor</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:#f4f6fc;
+color:#18213b;
+min-height:100vh;
+transition:.2s;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f6fc;
-  color: #18213b;
-  min-height: 100vh;
+header{
+background:linear-gradient(120deg,#4338ca,#0f766e);
+color:white;
+padding:25px 15px;
+text-align:center;
 }
 
-header {
-  background: linear-gradient(120deg,#4338ca,#0f766e);
-  color: white;
-  padding: 22px 16px;
-  text-align: center;
+header h1{font-size:30px;margin-bottom:8px}
+header p{font-size:14px;line-height:1.6}
+
+.container{
+max-width:780px;
+margin:22px auto;
+padding:12px;
 }
 
-header h1 {
-  font-size: 30px;
-  margin-bottom: 6px;
+.card{
+background:white;
+padding:20px;
+border-radius:16px;
+margin-bottom:16px;
+box-shadow:0 3px 15px #0000000c;
 }
 
-header p {
-  font-size: 14px;
+h2{font-size:19px;margin-bottom:15px}
+
+label{
+display:block;
+font-weight:bold;
+font-size:14px;
+margin:14px 0 7px;
 }
 
-.container {
-  max-width: 750px;
-  margin: 20px auto;
-  padding: 12px;
+select,textarea,input{
+width:100%;
+padding:12px;
+border:1px solid #d9def0;
+border-radius:9px;
+font-size:15px;
+background:white;
+color:inherit;
 }
 
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 16px;
-  margin-bottom: 16px;
-  box-shadow: 0 3px 15px #0000000c;
+textarea{min-height:130px;resize:vertical}
+
+button{
+border:none;
+padding:12px 16px;
+border-radius:9px;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
 }
 
-h2 {
-  font-size: 19px;
-  margin-bottom: 15px;
+button:disabled{opacity:.6;cursor:not-allowed}
+
+.primary{
+width:100%;
+background:linear-gradient(120deg,#4338ca,#0f766e);
+color:white;
+margin-top:16px;
 }
 
-label {
-  display: block;
-  font-weight: bold;
-  font-size: 14px;
-  margin: 12px 0 7px;
+.secondary{background:#eceeff;color:#4338ca}
+
+.actions{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-top:12px;
 }
 
-select, textarea, input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #d9def0;
-  border-radius: 9px;
-  font-size: 15px;
-  background: white;
+.actions button{flex:1}
+
+.info{
+background:#eef2ff;
+padding:13px;
+border-radius:10px;
+color:#4338ca;
+font-size:13px;
+margin-top:12px;
+line-height:1.6;
 }
 
-textarea {
-  min-height: 140px;
-  resize: vertical;
+#preview{
+max-width:100%;
+max-height:200px;
+display:none;
+margin-top:12px;
+border-radius:10px;
 }
 
-button {
-  border: none;
-  padding: 12px 16px;
-  border-radius: 9px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
+#message{
+margin-top:12px;
+font-size:14px;
+line-height:1.6;
 }
 
-.primary {
-  width: 100%;
-  background: linear-gradient(120deg,#4338ca,#0f766e);
-  color: white;
-  margin-top: 14px;
+#answer{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+line-height:1.8;
+font-size:15px;
 }
 
-.secondary {
-  background: #eceeff;
-  color: #4338ca;
+.answer-card{display:none}
+
+footer{
+text-align:center;
+padding:25px;
+color:#68718a;
+font-size:13px;
 }
 
-.actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 12px;
+.dark{background:#101629;color:#edf0ff}
+.dark .card{background:#1b2540}
+.dark select,.dark textarea,.dark input{
+background:#25304c;
+color:white;
+border-color:#46516e;
 }
+.dark .info{background:#25304c;color:#c7d2fe}
+.dark .secondary{background:#303c60;color:white}
 
-.actions button {
-  flex: 1;
-}
-
-.info {
-  background: #eef2ff;
-  padding: 13px;
-  border-radius: 10px;
-  color: #4338ca;
-  font-size: 13px;
-  margin-top: 12px;
-}
-
-#preview {
-  max-width: 100%;
-  max-height: 180px;
-  display: none;
-  margin-top: 12px;
-  border-radius: 10px;
-}
-
-#message {
-  margin-top: 12px;
-  color: #b42318;
-  font-size: 14px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #68718a;
-  font-size: 13px;
-}
-
-.dark {
-  background: #101629;
-  color: #edf0ff;
-}
-
-.dark .card {
-  background: #1b2540;
-}
-
-.dark select,
-.dark textarea,
-.dark input {
-  background: #25304c;
-  color: white;
-  border-color: #46516e;
-}
-
-.dark .info {
-  background: #25304c;
-  color: #c7d2fe;
-}
-
-@media(max-width:480px) {
-  header h1 {
-    font-size: 25px;
-  }
-
-  .container {
-    padding: 10px;
-  }
+@media(max-width:480px){
+header h1{font-size:25px}
+.container{padding:10px}
 }
 </style>
 </head>
@@ -175,150 +152,360 @@ footer {
 <body>
 
 <header>
-  <h1>🎓 StudyAI</h1>
-  <p>Your Personal AI Homework Assistant</p>
-  <p>Learn Smarter • Solve Faster • Understand Better</p>
+<h1>🎓 StudyAI</h1>
+<p>Your Personal AI Homework Assistant</p>
+<p>Learn Smarter • Solve Faster • Understand Better</p>
 </header>
 
-<div class="container">
+<main class="container">
 
-  <div class="card">
-    <h2>📚 Ask Your Question</h2>
+<section class="card">
 
-    <label>Choose Subject</label>
-    <select id="subject">
-      <option>Mathematics</option>
-      <option>Physics</option>
-      <option>Chemistry</option>
-      <option>Biology</option>
-      <option>English</option>
-      <option>Hindi</option>
-      <option>Bengali</option>
-      <option>History</option>
-      <option>Geography</option>
-      <option>Computer Science</option>
-      <option>General Knowledge</option>
-      <option>Other Subjects</option>
-    </select>
+<h2>📚 Ask Your Question</h2>
 
-    <label>Answer Language</label>
-    <select id="language">
-      <option>English</option>
-      <option selected>Bengali</option>
-      <option>Hindi</option>
-      <option>Simple English</option>
-    </select>
+<label for="subject">Choose Subject</label>
+<select id="subject">
+<option>Mathematics</option>
+<option>Physics</option>
+<option>Chemistry</option>
+<option>Biology</option>
+<option>English</option>
+<option>Hindi</option>
+<option>Bengali</option>
+<option>History</option>
+<option>Geography</option>
+<option>Computer Science</option>
+<option>General Knowledge</option>
+<option>Other Subjects</option>
+</select>
 
-    <label>Education Level</label>
-    <select id="level">
-      <option>Primary School</option>
-      <option>Class 6-8</option>
-      <option selected>Class 9-10</option>
-      <option>Class 11-12</option>
-      <option>Undergraduate</option>
-      <option>Postgraduate</option>
-      <option>Competitive Examination</option>
-    </select>
+<label for="language">Answer Language</label>
+<select id="language">
+<option>Auto Detect</option>
+<option selected>Bengali</option>
+<option>English</option>
+<option>Hindi</option>
+<option>Urdu</option>
+<option>Arabic</option>
+<option>French</option>
+<option>Spanish</option>
+<option>German</option>
+<option>Portuguese</option>
+<option>Russian</option>
+<option>Chinese</option>
+<option>Japanese</option>
+<option>Korean</option>
+<option>Nepali</option>
+<option>Sanskrit</option>
+<option>Marathi</option>
+<option>Gujarati</option>
+<option>Punjabi</option>
+<option>Tamil</option>
+<option>Telugu</option>
+<option>Kannada</option>
+<option>Malayalam</option>
+<option>Odia</option>
+<option>Assamese</option>
+<option>Indonesian</option>
+<option>Turkish</option>
+</select>
 
-    <label>Your Question</label>
-    <textarea id="question"
-      placeholder="Type your question here..."></textarea>
+<label for="level">Education Level</label>
+<select id="level">
+<option>Primary School</option>
+<option>Class 6-8</option>
+<option selected>Class 9-10</option>
+<option>Class 11-12</option>
+<option>Undergraduate</option>
+<option>Postgraduate</option>
+<option>Competitive Examination</option>
+</select>
 
-    <label>Upload Question Image</label>
-    <input type="file" id="image"
-      accept="image/png,image/jpeg,image/webp">
+<label for="question">Your Question</label>
+<textarea id="question"
+placeholder="Type your question here..."></textarea>
 
-    <img id="preview" alt="Question preview">
+<label for="image">Upload Question Image</label>
+<input type="file" id="image"
+accept="image/png,image/jpeg,image/webp">
 
-    <button class="primary" id="solve">
-      ✨ Solve My Question
-    </button>
+<img id="preview" alt="Question preview">
 
-    <div id="message"></div>
+<button class="primary" id="solve">
+✨ Solve My Question
+</button>
 
-    <div class="info">
-      💡 Tip: Write your question clearly for a better explanation.
-    </div>
-  </div>
+<div id="message" role="status" aria-live="polite"></div>
 
-  <div class="card">
-    <h2>⚙️ Settings</h2>
-
-    <div class="actions">
-      <button class="secondary" id="theme">
-        🌙 Dark Mode
-      </button>
-
-      <button class="secondary" id="clear">
-        🗑️ Clear Question
-      </button>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>⭐ About StudyAI</h2>
-    <p>
-      StudyAI helps students understand difficult
-      questions in Mathematics, Science, English,
-      Hindi, Bengali and many other subjects.
-    </p>
-    <br>
-    <p>
-      Our goal is to make learning easier,
-      smarter and more accessible.
-    </p>
-  </div>
-
+<div class="info">
+💡 Write your question clearly or upload a question image.
 </div>
 
+</section>
+
+<section class="card answer-card" id="answerCard">
+
+<h2>🤖 StudyAI Answer</h2>
+
+<div id="answer"></div>
+
+<div class="actions">
+<button class="secondary" id="copy">📋 Copy Answer</button>
+<button class="secondary" id="clearAnswer">🗑️ Clear Answer</button>
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>⚙️ Settings</h2>
+
+<div class="actions">
+<button class="secondary" id="theme">🌙 Dark Mode</button>
+<button class="secondary" id="clear">🗑️ Clear Question</button>
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>⭐ About StudyAI</h2>
+
+<p>
+StudyAI is an AI-powered educational assistant
+designed to help students understand difficult
+questions in multiple subjects and languages.
+</p>
+
+<br>
+
+<p>Learn smarter, solve faster and understand better.</p>
+
+</section>
+
+</main>
+
 <footer>
-  © 2026 StudyAI | Learn Without Limits
+© 2026 StudyAI | Learn Without Limits
 </footer>
 
 <script>
+
+"use strict";
+
+const API_URL =
+"https://studyaibackend.hridayroy1002.workers.dev/api/chat";
+
 const question = document.getElementById("question");
 const message = document.getElementById("message");
-const image = document.getElementById("image");
+const imageInput = document.getElementById("image");
 const preview = document.getElementById("preview");
+const answer = document.getElementById("answer");
+const answerCard = document.getElementById("answerCard");
+const solveButton = document.getElementById("solve");
 
-document.getElementById("solve").onclick = () => {
-  if (!question.value.trim() && !image.files.length) {
-    message.textContent = "Please enter a question or upload an image.";
-    return;
-  }
+let selectedFile = null;
+let previewURL = null;
 
-  message.textContent =
-    "AI Backend is not connected yet. Please connect the secure backend in the next step.";
+function showMessage(text,success=false){
+message.textContent = text;
+message.style.color = success ? "#16803c" : "#b42318";
+}
+
+imageInput.addEventListener("change",()=>{
+
+const file = imageInput.files[0];
+
+if(!file){
+selectedFile = null;
+preview.style.display = "none";
+return;
+}
+
+const allowedTypes = [
+"image/jpeg",
+"image/png",
+"image/webp"
+];
+
+if(!allowedTypes.includes(file.type) ||
+file.size > 3.5*1024*1024){
+
+showMessage("Choose JPEG, PNG or WEBP image up to 3.5 MB.");
+
+imageInput.value = "";
+selectedFile = null;
+preview.style.display = "none";
+return;
+}
+
+selectedFile = file;
+
+if(previewURL){
+URL.revokeObjectURL(previewURL);
+}
+
+previewURL = URL.createObjectURL(file);
+preview.src = previewURL;
+preview.style.display = "block";
+
+message.textContent = "";
+
+});
+
+function fileToBase64(file){
+
+return new Promise((resolve,reject)=>{
+
+const reader = new FileReader();
+
+reader.onload = ()=>{
+resolve(String(reader.result).split(",")[1]);
 };
 
-document.getElementById("clear").onclick = () => {
-  question.value = "";
-  image.value = "";
-  preview.style.display = "none";
-  message.textContent = "";
+reader.onerror = ()=>{
+reject(new Error("Could not read image."));
 };
 
-document.getElementById("theme").onclick = () => {
-  document.body.classList.toggle("dark");
+reader.readAsDataURL(file);
+
+});
+
+}
+
+solveButton.addEventListener("click",async()=>{
+
+const text = question.value.trim();
+
+if(!text && !selectedFile){
+showMessage("Please enter a question or upload an image.");
+return;
+}
+
+solveButton.disabled = true;
+solveButton.textContent = "⏳ AI is Thinking...";
+
+message.style.color = "#4338ca";
+message.textContent = "Connecting to StudyAI...";
+
+answerCard.style.display = "block";
+answer.textContent = "Generating your answer...";
+
+try{
+
+const subject = document.getElementById("subject").value;
+const language = document.getElementById("language").value;
+const level = document.getElementById("level").value;
+
+let imageData = null;
+
+if(selectedFile){
+imageData = await fileToBase64(selectedFile);
+}
+
+const payload = {
+
+message:
+"Subject: " + subject +
+"\nEducation level: " + level +
+"\nStudent question: " + (text || "Solve the uploaded question."),
+
+language:language,
+
+...(selectedFile ? {
+image:{
+mimeType:selectedFile.type,
+data:imageData
+}
+} : {})
+
 };
 
-image.onchange = () => {
-  const file = image.files[0];
+const response = await fetch(API_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(payload)
+});
 
-  if (!file) return;
+const result = await response.json();
 
-  if (!["image/jpeg","image/png","image/webp"].includes(file.type) ||
-      file.size > 7 * 1024 * 1024) {
-    message.textContent = "Choose a JPEG, PNG or WEBP image up to 7 MB.";
-    image.value = "";
-    preview.style.display = "none";
-    return;
-  }
+if(!response.ok || !result.success){
+throw new Error(result.error || "AI service unavailable.");
+}
 
-  preview.src = URL.createObjectURL(file);
-  preview.style.display = "block";
-  message.textContent = "";
-};
+if(typeof result.answer !== "string" || !result.answer.trim()){
+throw new Error("AI returned an empty answer.");
+}
+
+answer.textContent = result.answer;
+
+showMessage("✅ Answer generated successfully!",true);
+
+}catch(error){
+
+answer.textContent = "";
+
+showMessage(
+"Error: " + (error.message || "Something went wrong.")
+);
+
+}finally{
+
+solveButton.disabled = false;
+solveButton.textContent = "✨ Solve My Question";
+
+}
+
+});
+
+document.getElementById("copy").addEventListener("click",async()=>{
+
+try{
+
+await navigator.clipboard.writeText(answer.textContent);
+
+showMessage("Answer copied successfully!",true);
+
+}catch(error){
+
+showMessage("Copy is unavailable. Please select and copy the answer.");
+
+}
+
+});
+
+document.getElementById("clearAnswer").addEventListener("click",()=>{
+
+answer.textContent = "";
+answerCard.style.display = "none";
+
+});
+
+document.getElementById("clear").addEventListener("click",()=>{
+
+question.value = "";
+imageInput.value = "";
+selectedFile = null;
+
+preview.style.display = "none";
+
+if(previewURL){
+URL.revokeObjectURL(previewURL);
+previewURL = null;
+}
+
+message.textContent = "";
+
+});
+
+document.getElementById("theme").addEventListener("click",()=>{
+
+document.body.classList.toggle("dark");
+
+});
+
 </script>
 
 </body>
