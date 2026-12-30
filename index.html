@@ -8,6 +8,11 @@
 <meta name="description" content="StudyAI - Your Personal AI Study Assistant">
 <title>StudyAI - Premium AI Learning Assistant</title>
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
 <style>
 :root{
 --bg:#f4f6fc;
@@ -227,7 +232,6 @@ overflow-wrap:anywhere;
 .answer-card{display:none}
 
 #answer{
-white-space:pre-wrap;
 overflow-wrap:anywhere;
 font-size:15px;
 line-height:1.9;
@@ -269,6 +273,12 @@ line-height:1.8;
 .top-actions button{padding:9px}
 }
 
+#answer p,#answer ul,#answer ol,#answer pre,#answer table,#answer h1,#answer h2,#answer h3{margin:0 0 12px}
+#answer ul,#answer ol{padding-left:22px}
+#answer table{display:block;overflow-x:auto;border-collapse:collapse}
+#answer td,#answer th{border:1px solid var(--border);padding:6px 9px}
+#answer pre{background:var(--soft);padding:12px;border-radius:10px}
+#answer .katex-display{overflow-x:auto;overflow-y:hidden}
 </style>
 </head>
 
@@ -346,8 +356,8 @@ Customize your answer and get intelligent educational support.
 <div>
 <label for="language">🌐 Answer Language</label>
 <select id="language">
-<option>Auto Detect</option>
-<option selected>Bengali</option>
+<option selected>Auto Detect</option>
+<option>Bengali</option>
 <option>English</option>
 <option>Hindi</option>
 <option>Urdu</option>
@@ -449,6 +459,11 @@ accept="image/jpeg,image/png,image/webp">
 </section>
 
 <section class="card">
+<h2>🕘 Recent answers</h2>
+<div id="history"></div>
+</section>
+
+<section class="card">
 
 <h2>⚙️ Settings</h2>
 
@@ -498,6 +513,41 @@ const solveButton = $("solve");
 
 let selectedFile = null;
 let previewURL = null;
+let controller = null;
+let rawAnswer = "";
+
+const store={
+get(k){try{return localStorage.getItem("studyai-"+k)}catch(e){return null}},
+set(k,v){try{localStorage.setItem("studyai-"+k,v)}catch(e){}}
+};
+const FIELDS=["subject","level","language","format","marks","question"];
+
+function renderAnswer(text){
+rawAnswer=text;
+if(!window.marked||!window.DOMPurify){answer.style.whiteSpace="pre-wrap";answer.textContent=text;return;}
+const math=[];
+const safe=text.replace(/(```[\s\S]*?```|`[^`\n]*`)|(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$[^$\n]+?\$)/g,
+(m,code)=>code?m:"@@M"+(math.push(m)-1)+"@@");
+const html=marked.parse(safe).replace(/@@M(\d+)@@/g,(m,i)=>math[i].replace(/&/g,"&amp;").replace(/</g,"&lt;"));
+answer.innerHTML=DOMPurify.sanitize(html);
+if(window.renderMathInElement)renderMathInElement(answer,{throwOnError:false,delimiters:[
+{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},
+{left:"\\(",right:"\\)",display:false},{left:"$",right:"$",display:false}]});
+}
+
+function stopRequest(){
+if(controller){controller.abort("user");controller=null;}
+solveButton.disabled=false;
+solveButton.textContent="✨ Generate AI Answer";
+}
+
+function hideAnswer(){
+stopRequest();
+rawAnswer="";
+answer.textContent="";
+answerCard.style.display="none";
+message.textContent="";
+}
 
 function showMessage(text,success=false){
 
@@ -516,9 +566,33 @@ $("format").value==="Exam Answer"
 
 });
 
-imageInput.addEventListener("change",()=>{
+async function shrink(file){
+try{
+const img=await createImageBitmap(file);
+const k=Math.min(1,1600/Math.max(img.width,img.height));
+if(k===1&&file.size<=1024*1024)return file;
+const c=document.createElement("canvas");
+c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+const x=c.getContext("2d");
+x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+x.drawImage(img,0,0,c.width,c.height);
+const b=await new Promise(done=>c.toBlob(done,"image/jpeg",.85));
+return b||file;
+}catch(e){return file}
+}
 
-const file=imageInput.files[0];
+let pick=0;
+imageInput.addEventListener("change",async()=>{
+
+const mine=++pick;
+selectedFile=null;
+let file=imageInput.files[0];
+if(file&&["image/jpeg","image/png","image/webp"].includes(file.type)){
+solveButton.disabled=true;
+file=await shrink(file);
+if(mine!==pick||!imageInput.value)return;
+solveButton.disabled=!!controller;
+}
 
 if(!file){
 selectedFile=null;
@@ -637,7 +711,10 @@ solveButton.textContent="⏳ Generating...";
 showMessage("StudyAI is preparing your answer...",true);
 
 answerCard.style.display="block";
+rawAnswer="";
 answer.textContent="Please wait. AI is thinking...";
+const mine=controller=new AbortController();
+const timer=setTimeout(()=>mine.abort("timeout"),60000);
 
 try{
 
@@ -684,6 +761,7 @@ data:imageData
 const response=await fetch(API_URL,{
 
 method:"POST",
+signal:mine.signal,
 
 headers:{
 "Content-Type":"application/json"
@@ -710,20 +788,27 @@ if(typeof result.answer!=="string"||
 throw new Error("Empty AI response.");
 }
 
-answer.textContent=result.answer;
+if(mine.signal.aborted)return;
+renderAnswer(result.answer);
+saveHistory(text||"Image question",result.answer);
 
 showMessage("✅ Your answer is ready!",true);
 
 }catch(error){
 
+if(mine.signal.reason==="user")return;
 answer.textContent="";
-
-showMessage("Error: "+(error.message||"Something went wrong."));
+answerCard.style.display="none";
+showMessage(mine.signal.aborted
+?"The server took too long. Please try again."
+:/524|timed? ?out|not valid JSON|Invalid server/i.test(error.message)
+?"The AI server is busy or too slow right now. Tap Generate to try again."
+:"Could not get an answer: "+error.message);
 
 }finally{
 
-solveButton.disabled=false;
-solveButton.textContent="✨ Generate AI Answer";
+clearTimeout(timer);
+if(controller===mine)stopRequest();
 
 }
 
@@ -733,11 +818,11 @@ $("copy").addEventListener("click",async()=>{
 
 try{
 
-if(!answer.textContent.trim()){
+if(!rawAnswer){
 throw new Error("No answer to copy.");
 }
 
-await navigator.clipboard.writeText(answer.textContent);
+await navigator.clipboard.writeText(rawAnswer);
 
 showMessage("Answer copied successfully!",true);
 
@@ -749,17 +834,12 @@ showMessage("Copy unavailable. Please select and copy manually.");
 
 });
 
-$("clearAnswer").addEventListener("click",()=>{
-
-answer.textContent="";
-answerCard.style.display="none";
-message.textContent="";
-
-});
+$("clearAnswer").addEventListener("click",hideAnswer);
 
 function clearQuestion(){
 
 question.value="";
+store.set("question","");
 imageInput.value="";
 selectedFile=null;
 
@@ -780,13 +860,15 @@ $("reset").addEventListener("click",()=>{
 
 $("subject").value="Mathematics";
 $("level").value="Class 9-10";
-$("language").value="Bengali";
+$("language").value="Auto Detect";
 $("format").value="Auto";
 $("marks").value="5";
 
 $("marksGroup").style.display="none";
 
 clearQuestion();
+hideAnswer();
+FIELDS.forEach(k=>store.set(k,$(k).value));
 
 });
 
@@ -797,7 +879,46 @@ document.body.classList.toggle("dark");
 const dark=document.body.classList.contains("dark");
 
 $("theme").textContent=dark?"☀️":"🌙";
+store.set("theme",dark?"dark":"light");
 
+});
+
+for(const k of FIELDS){
+const v=store.get(k);
+if(v!==null)$(k).value=v;
+$(k).addEventListener(k==="question"?"input":"change",()=>store.set(k,$(k).value));
+}
+$("format").dispatchEvent(new Event("change"));
+if(store.get("theme")==="dark")$("theme").click();
+
+function loadHistory(){
+try{const h=JSON.parse(store.get("history"));return Array.isArray(h)?h:[]}catch(e){return []}
+}
+function showHistory(){
+const box=$("history");
+box.textContent="";
+const list=loadHistory();
+if(!list.length){box.textContent="Your last 10 answers will appear here.";return;}
+for(const item of list){
+const b=document.createElement("button");
+b.className="secondary";
+b.style.cssText="display:block;width:100%;text-align:left;margin-bottom:8px";
+b.textContent=item.q.slice(0,70);
+b.onclick=()=>{stopRequest();answerCard.style.display="block";renderAnswer(item.a);message.textContent="";answerCard.scrollIntoView();};
+box.append(b);
+}
+const del=document.createElement("button");
+del.textContent="Delete history";
+del.onclick=()=>{store.set("history","[]");showHistory();};
+box.append(del);
+}
+function saveHistory(q,a){
+store.set("history",JSON.stringify([{q,a},...loadHistory()].slice(0,10)));
+showHistory();
+}
+showHistory();
+question.addEventListener("keydown",e=>{
+if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)&&!solveButton.disabled)solveButton.click();
 });
 
 </script>
