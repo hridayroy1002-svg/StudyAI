@@ -535,6 +535,16 @@ if(window.renderMathInElement)renderMathInElement(answer,{throwOnError:false,del
 {left:"\\(",right:"\\)",display:false},{left:"$",right:"$",display:false}]});
 }
 
+function plainText(t){
+return t.split(/(```[\s\S]*?```)/).map((p,i)=>{
+if(i%2)return p.replace(/^```.*\n?|```$/g,"");
+p=p.replace(/\$\$|\\\[|\\\]|\\\(|\\\)/g,"").replace(/\$([^$\n]+)\$/g,"$1");
+for(let n=0;n<3;n++)p=p.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g,"($1)/($2)").replace(/\\sqrt\{([^{}]*)\}/g,"√($1)");
+return p.replace(/\\times/g,"×").replace(/\\div/g,"÷").replace(/\\pm/g,"±").replace(/\\cdot/g,"·")
+.replace(/^#{1,6}\s+/gm,"").replace(/^\s*---+\s*$/gm,"").replace(/\*\*([^*\n]+)\*\*/g,"$1").replace(/`([^`\n]+)`/g,"$1");
+}).join("").replace(/\n{3,}/g,"\n\n").trim();
+}
+
 function stopRequest(){
 if(controller){controller.abort("user");controller=null;}
 solveButton.disabled=false;
@@ -714,7 +724,7 @@ answerCard.style.display="block";
 rawAnswer="";
 answer.textContent="Please wait. AI is thinking...";
 const mine=controller=new AbortController();
-const timer=setTimeout(()=>mine.abort("timeout"),60000);
+const timer=setTimeout(()=>mine.abort("timeout"),130000);
 
 try{
 
@@ -758,6 +768,10 @@ data:imageData
 
 };
 
+let result;
+
+for(let attempt=1;;attempt++){
+
 const response=await fetch(API_URL,{
 
 method:"POST",
@@ -771,7 +785,6 @@ body:JSON.stringify(payload)
 
 });
 
-let result;
 
 try{
 result=await response.json();
@@ -779,9 +792,19 @@ result=await response.json();
 throw new Error("Invalid server response.");
 }
 
-if(!response.ok||!result.success){
-throw new Error(result.error||"AI service unavailable.");
+if(response.ok&&result.success)break;
+
+const why=String(result.error||"AI service unavailable.");
+if(attempt>=4||!/high demand|overloaded|try again later|\b503\b/i.test(why))throw new Error(why);
+showMessage("The AI is busy. Retrying ("+attempt+" of 3)...",true);
+await new Promise((done,fail)=>{
+const t=setTimeout(done,attempt*3000);
+mine.signal.addEventListener("abort",()=>{clearTimeout(t);fail(new Error("stopped"))},{once:true});
+});
+
 }
+
+
 
 if(typeof result.answer!=="string"||
 !result.answer.trim()){
@@ -822,7 +845,7 @@ if(!rawAnswer){
 throw new Error("No answer to copy.");
 }
 
-await navigator.clipboard.writeText(rawAnswer);
+await navigator.clipboard.writeText(plainText(rawAnswer));
 
 showMessage("Answer copied successfully!",true);
 
@@ -917,11 +940,3 @@ store.set("history",JSON.stringify([{q,a},...loadHistory()].slice(0,10)));
 showHistory();
 }
 showHistory();
-question.addEventListener("keydown",e=>{
-if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)&&!solveButton.disabled)solveButton.click();
-});
-
-</script>
-
-</body>
-</html>
