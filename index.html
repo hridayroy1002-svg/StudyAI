@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1f3f4a">
+<meta name="theme-color" content="#f7f7f8">
 <meta name="description" content="StudyAI Pro - Your Personal AI Study Assistant">
-<title>StudyAI Pro - Premium AI Learning Assistant</title>
+<title>StudyAI Pro - AI Chat</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -308,6 +308,73 @@ body.dark{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#a8b5c8;--primary:#
 body.dark header{background:linear-gradient(125deg,#0b1222,#1e293b);border-bottom:2px solid #f2c14e}
 body.dark .hero h1,body.dark .brand h2,body.dark .card h2{color:#f2c14e}
 body.dark .primary{background:#f2c14e;color:#0f172a}
+
+/* StudyAI Pro Chat-inspired mobile interface */
+.top-tabs{display:flex;align-items:center;justify-content:center;gap:4px;margin:8px auto 0;max-width:360px;background:var(--soft);border-radius:28px;padding:4px}
+.top-tabs button{background:transparent;color:var(--muted);border-radius:24px;padding:8px 22px;font-size:15px}
+.top-tabs .active{background:var(--card);color:var(--text);box-shadow:0 1px 4px #0001}
+.top-tabs button:disabled{opacity:.65}
+#aiDisclaimer{position:fixed;z-index:28;bottom:83px;left:10px;right:10px;background:var(--bg)}
+
+:root{--bg:#f7f7f8;--card:#ffffff;--text:#202123;--muted:#6b6b70;--primary:#315fe8;--border:#e6e6e8;--soft:#f1f1f3;--shadow:0 2px 14px rgba(0,0,0,.045)}
+body{background:var(--bg);color:var(--text);padding-bottom:112px}
+body.dark{--bg:#171717;--card:#222;--text:#f5f5f5;--muted:#aaa;--primary:#6e91ff;--border:#393939;--soft:#2d2d2d}
+header{background:var(--bg);color:var(--text);padding:12px 14px 8px;border-bottom:1px solid var(--border)}
+.topbar{max-width:900px;min-height:54px}
+.brand{gap:9px}.logo{background:#e9edff;color:#315fe8;border-radius:50%;font-size:22px;width:42px;height:42px}
+.brand h2{font-size:18px;color:var(--text)}.brand small{color:var(--muted);font-size:9px}
+.top-actions button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:50%;width:42px;height:42px;padding:0}
+.hero{display:none}
+.container{max-width:820px;margin:12px auto 0;padding:12px}
+.card{border:0;border-radius:16px;box-shadow:none;background:transparent;padding:14px;margin-bottom:10px}
+#accountCard{background:var(--card);border:1px solid var(--border);padding:16px}
+#accountCard h2{font-size:16px}
+#settingsDetails > section.card:nth-of-type(2){background:transparent;padding:4px 0}
+#settingsDetails > section.card:nth-of-type(2)>h2,#settingsDetails > section.card:nth-of-type(2)>.subtitle{display:none}
+#settingsDetails > section.card:nth-of-type(2) .grid,#settingsDetails > section.card:nth-of-type(2) #marksGroup,#settingsDetails > section.card:nth-of-type(2)>label[for="mode"]{display:none!important}
+#settingsDetails > section.card:nth-of-type(2)>select#mode{display:none}
+#settingsDetails > section.card:nth-of-type(2)>label[for="question"]{display:none}
+#question{position:fixed;z-index:30;left:14px;right:14px;bottom:19px;width:calc(100% - 28px);max-width:790px;margin:auto;min-height:58px;max-height:160px;resize:none;border-radius:28px;padding:17px 150px 17px 54px;background:var(--card);border:1px solid var(--border);box-shadow:0 3px 20px rgba(0,0,0,.09);font-size:16px}
+#settingsDetails > section.card:nth-of-type(2)>label[for="image"]{position:fixed;z-index:32;bottom:28px;left:29px;width:28px;height:28px;margin:0;font-size:0;cursor:pointer}
+#settingsDetails > section.card:nth-of-type(2)>label[for="image"]:after{content:'＋';font-size:28px;font-weight:400;color:var(--muted)}
+#image{position:fixed;z-index:33;left:24px;bottom:22px;width:36px;height:40px;opacity:0;cursor:pointer}
+#preview{position:fixed;z-index:29;bottom:91px;left:20px;max-height:65px;max-width:100px;background:var(--card)}
+#solve{position:fixed;z-index:32;right:24px;bottom:27px;width:42px;height:42px;padding:0;border-radius:50%;font-size:0;background:#315fe8}
+#solve:after{content:'➤';font-size:20px;color:white}
+#voiceBtn{position:fixed;z-index:32;right:76px;bottom:27px;width:42px;height:42px;padding:0;border-radius:50%;background:transparent;color:var(--text);font-size:20px}
+#adult{width:auto!important;position:static!important;opacity:1!important}
+.adult-line{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);padding:12px 0}
+#waitTimer{position:fixed;z-index:34;bottom:92px;left:0;right:0;background:var(--bg);padding:8px}
+#message{position:fixed;z-index:35;bottom:86px;left:18px;right:18px;text-align:center;background:var(--bg)}
+.info{background:transparent;color:var(--muted);text-align:center;font-size:11px;padding:5px;margin:4px 0 0}
+.answer-card{display:none!important;background:var(--card);border:1px solid var(--border);border-radius:18px;margin-top:14px;padding:18px}
+.answer-heading{margin-bottom:12px}.answer-icon{background:#e9edff;color:#315fe8}
+#answer{font-size:15px;line-height:1.8}
+#history{display:flex;flex-direction:column;gap:7px}
+#history button{border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text)}
+footer{padding:18px 14px 130px}
+#aiDisclaimer{font-size:11px;color:var(--muted);text-align:center;max-width:680px;margin:8px auto 0;line-height:1.5}
+#starterPrompts{max-width:680px;margin:32vh auto 0;padding:0 12px;display:grid;gap:8px}
+.starter{border:0;background:transparent;color:var(--muted);text-align:left;font-size:17px;font-weight:500;padding:12px 10px;display:flex;align-items:center;gap:14px}
+.starter span{font-size:22px;width:28px;text-align:center}
+#chatThread{max-width:720px;margin:12px auto;display:flex;flex-direction:column;gap:14px}
+.chat-user{align-self:flex-end;max-width:88%;background:var(--soft);border-radius:20px;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-ai{align-self:stretch;background:transparent;padding:8px 4px;line-height:1.8;overflow-wrap:anywhere}
+#settingsDetails{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin:12px 0}
+#settingsDetails summary{cursor:pointer;font-weight:600}
+#settingsDetails .grid{margin-top:10px}
+#settingsDetails select{margin-bottom:6px}
+#adultGate{position:fixed;inset:0;z-index:1000;background:rgba(20,24,32,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+#adultGate[hidden]{display:none}
+.gate-box{max-width:420px;width:100%;background:var(--card);color:var(--text);padding:24px;border-radius:20px;box-shadow:0 15px 60px #0004}
+.gate-box h2{margin-bottom:10px}.gate-box p{color:var(--muted);font-size:14px;line-height:1.6;margin:10px 0}
+.gate-box label{display:flex;align-items:flex-start;gap:10px;font-weight:500;line-height:1.5}
+.gate-box input{width:auto;margin-top:3px}
+.gate-box button{width:100%;margin-top:14px}
+#voiceStatus{position:fixed;z-index:35;bottom:88px;left:20px;right:20px;text-align:center;font-size:12px;color:var(--muted)}
+@media(min-width:700px){#question{left:calc(50% - 396px);right:auto;width:790px}#solve{right:calc(50% - 382px)}#voiceBtn{right:calc(50% - 330px)}#starterPrompts{margin-top:25vh}}
+@media(max-width:550px){.container{padding:8px}.card{padding:10px}#accountCard{padding:12px}#starterPrompts{margin-top:29vh}.auth-row{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -321,26 +388,35 @@ body.dark .primary{background:#f2c14e;color:#0f172a}
 <div class="logo">🎓</div>
 <div>
 <h2>StudyAI Pro</h2>
-<small>PREMIUM AI LEARNING</small>
+<small>AI LEARNING ASSISTANT</small>
 </div>
 </div>
 
 <div class="top-actions">
-<button id="theme">🌙</button>
+<button id="theme" aria-label="Toggle theme">☾</button>
 </div>
 
 </div>
 
-<div class="hero">
-<h1>Learn Smarter.<br>Achieve More.</h1>
-<p>AI study assistant for college and competitive exam learners (18+).<br>
-Ask questions, solve problems and understand anything.</p>
-</div>
+
 
 </header>
+<div class="top-tabs" aria-label="App mode">
+  <button class="active" type="button">Chat</button>
+  <button type="button" disabled title="Work mode is not available yet">✦ Work</button>
+  <button type="button" id="newChatBtn" title="Start a new chat">＋</button>
+</div>
 
 <main class="container">
+<div id="starterPrompts">
+<button class="starter" data-prompt="Help me learn a topic step by step."><span>♧</span>Learn something</button>
+<button class="starter" data-prompt="Explain this topic with a simple example."><span>▧</span>Explain with an example</button>
+<button class="starter" data-prompt="Help me write or edit this text clearly."><span>✎</span>Write or edit</button>
+</div>
+<div id="chatThread" aria-live="polite"></div>
 
+
+<details id="settingsDetails"><summary>Account &amp; study settings</summary>
 <section class="card" id="accountCard">
   <h2>👤 StudyAI Pro Account</h2>
   <p class="subtitle">Sign in to use your StudyAI Pro account across supported devices.</p>
@@ -502,7 +578,9 @@ accept="image/jpeg,image/png,image/webp">
 
 <img id="preview" alt="Question preview">
 
-<label style="display:flex;gap:10px;align-items:center;font-weight:normal"><input type="checkbox" id="adult" style="width:auto"> I confirm that I am 18 or older.</label>
+<label class="adult-line"><input type="checkbox" id="adult"> I confirm that I am 18 or older (self-declaration).</label>
+<button type="button" id="voiceBtn" aria-label="Ask by voice" title="Ask by voice">🎙</button>
+<div id="voiceStatus" aria-live="polite"></div>
 
 <button class="primary" id="solve">
 ✨ Generate AI Answer
@@ -519,6 +597,7 @@ accept="image/jpeg,image/png,image/webp">
 </div>
 
 </section>
+</details>
 
 <section class="card answer-card" id="answerCard">
 
@@ -581,6 +660,7 @@ subjects and languages.
 
 </main>
 
+<div id="aiDisclaimer">AI can make mistakes. Check important information with reliable sources.</div>
 <footer>
 <strong>StudyAI Pro</strong> — Learn Without Limits.<br>
 <a href="policies.html#about">About Us</a> ·
@@ -591,6 +671,17 @@ subjects and languages.
 <a href="policies.html#pricing">Pricing</a><br>
 © 2027 StudyAI Pro. All Rights Reserved.
 </footer>
+
+<div id="adultGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-box">
+    <h2 id="gateTitle">StudyAI Pro — 18+ access</h2>
+    <p>This service is intended only for adults aged 18 or older. You must meet the age requirement before continuing.</p>
+    <p><strong>Age check notice:</strong> this checkbox is a self-declaration, not independent identity or age verification. A verified age-check provider and server-side enforcement are still required before claiming verified 18+ access.</p>
+    <label><input type="checkbox" id="gateAdult"> I confirm that I am 18 years of age or older.</label>
+    <button type="button" class="primary" id="enterAdult" disabled>Continue</button>
+    <p style="font-size:11px">If you are under 18, do not continue.</p>
+  </div>
+</div>
 
 <script>
 
@@ -1130,8 +1221,20 @@ if(v!==null)$(k).value=v;
 $(k).addEventListener(k==="question"?"input":"change",()=>store.set(k,$(k).value));
 }
 if(!$("level").value)$("level").value="Auto";
-$("adult").checked=store.get("adult")==="yes";
-$("adult").addEventListener("change",()=>store.set("adult",$("adult").checked?"yes":"no"));
+$("adult").checked=false;
+$("adult").addEventListener("change",()=>{});
+const gate=$("adultGate"), gateCheck=$("gateAdult"), enterAdult=$("enterAdult");
+enterAdult.disabled=true;
+gateCheck.addEventListener("change",()=>{enterAdult.disabled=!gateCheck.checked;});
+enterAdult.addEventListener("click",()=>{
+  if(!gateCheck.checked)return;
+  $("adult").checked=true;
+  gate.hidden=true;
+  sessionStorage.setItem("studyai-adult-session","yes");
+});
+if(sessionStorage.getItem("studyai-adult-session")==="yes"){
+  gate.hidden=true;$("adult").checked=true;
+}
 updateFields();
 if(store.get("theme")!=="light")$("theme").click();
 
@@ -1161,6 +1264,56 @@ store.set("history",JSON.stringify([{q,a},...loadHistory()].slice(0,10)));
 showHistory();
 }
 showHistory();
+
+// Chat transcript display, while keeping the existing Worker payload and conversation context.
+const thread=$("chatThread"), starters=$("starterPrompts");
+function addChatMessage(text,kind){
+  const el=document.createElement("div");
+  el.className=kind==="user"?"chat-user":"chat-ai";
+  if(kind==="user")el.textContent=text;
+  else {el.innerHTML=$("answer").innerHTML;}
+  thread.append(el);return el;
+}
+$("newChatBtn").addEventListener("click",()=>{
+  thread.textContent="";chatTurns.length=0;clearQuestion();rawAnswer="";answer.textContent="";starters.style.display="grid";$("voiceStatus").textContent="";
+});
+document.querySelectorAll(".starter").forEach(btn=>btn.addEventListener("click",()=>{
+  question.value=btn.dataset.prompt||"";question.focus();
+}));
+const oldRenderAnswer=renderAnswer;
+renderAnswer=function(text){oldRenderAnswer(text);starters.style.display="none";addChatMessage(text,"ai");};
+const oldHideAnswer=hideAnswer;
+hideAnswer=function(){oldHideAnswer();thread.textContent="";starters.style.display="grid";};
+// Keep each question and answer visible in the same chat thread.
+const solveOriginal=$("solve").onclick;
+// The existing request handler is an event listener; capture its submitted text at click time.
+let pendingQuestion="";
+solveButton.addEventListener("click",()=>{
+  const t=question.value.trim();
+  if(t && $("adult").checked){pendingQuestion=t;starters.style.display="none";addChatMessage(t,"user");}
+},true);
+
+// Browser speech recognition (availability depends on the browser and permissions).
+$("voiceBtn").addEventListener("click",()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){$("voiceStatus").textContent="Voice input is not supported in this browser. Try current Chrome.";return;}
+  const rec=new SR();rec.lang=$("language").value==="Bengali"?"bn-IN":$("language").value==="Hindi"?"hi-IN":"en-IN";
+  rec.interimResults=false;rec.maxAlternatives=1;
+  $("voiceStatus").textContent="Listening… speak your question.";
+  rec.onresult=e=>{question.value=(question.value?question.value+" ":"")+e.results[0][0].transcript;question.focus();$("voiceStatus").textContent="Voice converted to text. Review it, then send.";};
+  rec.onerror=e=>{$("voiceStatus").textContent="Microphone/voice error: "+e.error;};
+  rec.onend=()=>{if($("voiceStatus").textContent==="Listening… speak your question.")$("voiceStatus").textContent="";};
+  try{rec.start();}catch(e){$("voiceStatus").textContent="Voice input could not start. Try again.";}
+});
+// Speak the latest AI response only when the user requests it by tapping the answer.
+answer.setAttribute("title","Tap an answer to hear it read aloud");
+answer.addEventListener("click",()=>{
+  if(!rawAnswer||!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(plainText(rawAnswer));
+  utterance.lang=$("language").value==="Bengali"?"bn-IN":"en-IN";
+  window.speechSynthesis.speak(utterance);
+});
 </script>
 
 <script type="module">
