@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hridayroy1002-svg.github.io/StudyAI/sitemap.xml
