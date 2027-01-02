@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1f3f4a">
+  <meta name="description" content="StudyAI Pro Privacy Policy, Terms of Use, Age Policy and AI Disclaimer.">
+  <title>Policies | StudyAI Pro</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d171b;--panel:#142329;--text:#eaf2f4;--muted:#a8bbc1;--accent:#75d6c3;--line:#294149}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    .wrap{width:min(900px,calc(100% - 32px));margin:32px auto 64px}.hero,.section,.notice{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin:16px 0}
+    h1,h2,h3{line-height:1.25}h1{margin:0 0 8px;font-size:clamp(2rem,5vw,2.8rem)}h2{font-size:1.45rem;margin-top:0;color:var(--accent)}h3{font-size:1.05rem;margin-bottom:4px}
+    p,li{color:#d7e3e6}small,.muted{color:var(--muted)}a{color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    nav a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;font-size:.9rem}
+    ul{padding-left:22px}.notice{border-left:4px solid #e2b66d}.notice strong{color:#f2d49b}
+    .meta{color:var(--muted);font-size:.92rem}.placeholder{color:#ffd28a;font-weight:650}footer{text-align:center;color:var(--muted);padding:24px 8px}
+    @media(max-width:600px){.wrap{width:min(100% - 20px,900px);margin:12px auto 36px}.hero,.section,.notice{padding:18px;border-radius:12px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <p class="meta">StudyAI Pro · Privacy Policy · Terms of Use · AI Disclaimer</p>
+    <h1>StudyAI Pro Policies</h1>
+    <p>These policies describe the current intended operation of the StudyAI Pro website and its connected services.</p>
+    <p class="meta">Effective date: 2 January 2027 · Last updated: 2 January 2027</p>
+    <nav aria-label="Policy navigation">
+      <a href="#privacy">Privacy</a><a href="#data">Data &amp; security</a><a href="#providers">Providers</a>
+      <a href="#age">Age policy</a><a href="#terms">Terms</a><a href="#ai">AI disclaimer</a><a href="#ads">Advertising</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <aside class="notice">
+    <strong>Publication checklist — read before publishing.</strong>
+    <p>This document is drafted against the StudyAI Pro frontend details available in this project and the supplied Cloudflare Worker 8.2.1 source. Replace the operator and contact placeholders below. Confirm the deployed frontend, Firebase project settings, Cloudflare configuration and provider terms before publication. This template is not legal advice and does not certify legal compliance.</p>
+  </aside>
+
+  <section class="section" id="privacy">
+    <h2>1. Privacy Policy</h2>
+    <p>This Privacy Policy explains what information may be processed when you visit or use StudyAI Pro (“we”, “us”, or the “Service”). StudyAI Pro provides AI-assisted educational explanations, question solving, quiz generation, exam preparation and note summarisation.</p>
+    <h3>Information associated with your account</h3>
+    <p>If you sign in, Firebase Authentication may process your email address, Firebase user identifier, display name, profile image and sign-in provider information. Email/password and Google sign-in are supported by the frontend. Your password is handled by Firebase Authentication; the supplied Worker does not store passwords in its D1 counters table.</p>
+    <h3>Questions and images you submit</h3>
+    <p>When you request an answer, the Service processes the text you submit, selected study settings and, for supported chat or solve requests, an uploaded image. The Worker accepts JPEG, PNG and WEBP image content and validates the declared image type against its file signature. The frontend may resize images before sending them, depending on the current implementation and browser support.</p>
+    <p>For AI Chat, recent conversation turns may be sent as context with a new question while the page is in use. The supplied Worker code does not insert submitted prompts, uploaded image data or generated answers into its D1 counters table.</p>
+    <h3>Information stored in your browser</h3>
+    <p>The frontend uses browser storage for settings and some content. The supplied frontend implementation stores a browser-generated device identifier and up to 10 recent question-and-answer entries in LocalStorage, along with certain preferences and the age-confirmation state. These entries are stored in that browser profile rather than being shown in the supplied Worker as a cloud-synchronised answer history. Anyone who can access the same unlocked browser profile may be able to view its locally stored history. Use the available history-clearing controls or clear the site's browser storage to remove local entries.</p>
+    <p>Browser storage can be cleared or modified by the user. It is not a secure identity or age-verification mechanism. If the current frontend stores an under-18 response in session storage, that value is also controlled by the browser and is not independent verification.</p>
+    <h3>How information is used</h3>
+    <ul>
+      <li>To authenticate users and provide the requested educational service.</li>
+      <li>To send questions and supported images to the AI service for response generation.</li>
+      <li>To maintain short-term chat context, apply usage limits and help prevent abuse.</li>
+      <li>To troubleshoot service failures, monitor aggregate usage and protect the Service.</li>
+    </ul>
+    <p>Please do not submit passwords, payment-card details, government identification numbers, confidential records or other sensitive personal information in questions or images.</p>
+  </section>
+
+  <section class="section" id="data">
+    <h2>2. Data transmission, storage and security</h2>
+    <h3>Requests to the backend</h3>
+    <p>AI requests are sent from the website to a StudyAI Pro Cloudflare Worker. Depending on the request and enabled configuration, the request can include a Firebase ID token, a browser-generated device identifier, a Turnstile token, the question and study preferences, conversation context, and encoded image content. The Worker verifies Firebase ID tokens before allowing AI routes. Email verification is additionally required only if the Worker variable <code>REQUIRE_VERIFIED_EMAIL</code> is set to <code>true</code>.</p>
+    <h3>D1 usage counters</h3>
+    <p>The supplied Worker 8.2.1 uses a Cloudflare D1 database binding named <code>DB</code> for rate limits and operational counters. Its <code>counters</code> table records daily counter keys and counts. These include hashed identifiers derived from the Firebase user ID and IP address, device-related counter keys, minute-based request counters, a global daily counter and aggregate statistics. The device identifier is included in a counter key when a valid <code>X-Device-Id</code> value is received; therefore it should not be described as remaining exclusively in LocalStorage.</p>
+    <p>The Worker hashes the IP-derived identifier and Firebase user identifier before using them in counter keys. The supplied code does not store the raw IP address in the counter table, but it does use the IP address during request processing. The supplied code does not store the submitted prompt, image bytes or generated answer in D1.</p>
+    <h3>Retention</h3>
+    <p>The Worker includes a cleanup query that removes counter rows with dates older than 30 days. The cleanup is run during the daily global-counter initialization path, so it is not a real-time deletion guarantee. Cloudflare infrastructure logs, security records and provider-side processing may be subject to separate retention rules. Confirm the actual Cloudflare account settings and current provider terms before stating a complete retention period for all data.</p>
+    <h3>Security</h3>
+    <p>Reasonable technical and organisational safeguards should be used to protect information. The Worker verifies Firebase token signatures, applies configurable usage limits and can validate Cloudflare Turnstile when a secret and matching frontend token are configured. Turnstile is optional in the supplied Worker. No online service can guarantee absolute security. Keep account credentials private and use trusted devices.</p>
+    <h3>Account and data deletion</h3>
+    <p>The supplied Worker 8.2.1 does not provide an account-deletion API and its D1 counters are not linked to a user-deletion workflow. The supplied frontend does not show a complete account-deletion control. Do not assume that deleting browser history deletes a Firebase account or server-side operational records. To make a privacy request, contact <span class="placeholder">[studyaipro.support@gmail.com]</span>. Before launch, the operator must establish and document a working process for verifying requests and handling Firebase account deletion and associated records, subject to applicable legal and security retention requirements.</p>
+  </section>
+
+  <section class="section" id="providers">
+    <h2>3. Third-party services</h2>
+    <ul>
+      <li><strong>Google Firebase Authentication:</strong> used for email/password and Google sign-in and for Firebase ID-token authentication.</li>
+      <li><strong>Google Gemini:</strong> receives question content and supported image content from the Worker for AI response generation. The Worker is configured with a primary model and a fallback model through its environment settings.</li>
+      <li><strong>Cloudflare Workers and D1:</strong> process backend requests and store usage counters when the D1 binding is configured.</li>
+      <li><strong>Cloudflare Turnstile:</strong> may be used for human verification when both the frontend token flow and Worker secret are configured.</li>
+      <li><strong>Content delivery services:</strong> the frontend may load Firebase modules and other libraries from third-party CDN or Google-hosted endpoints.</li>
+    </ul>
+    <p>These providers may process information under their own terms and privacy policies. Their current documentation and settings should be reviewed by the Service operator. The website currently displays an advertising placeholder; the placeholder alone does not mean that Google AdSense advertising or advertising cookies are active.</p>
+  </section>
+
+  <section class="section" id="age">
+    <h2>4. Age eligibility</h2>
+    <p>StudyAI Pro is presented as a service intended for people aged 18 or older. If this restriction is adopted by the operator, people under 18 must not create an account or use the Service. By proceeding through the age prompt, a user declares that they are at least 18 years old.</p>
+    <p><strong>Important limitation:</strong> an 18+ checkbox or browser-stored confirmation is a self-declaration, not independent age verification. The supplied Worker 8.2.1 does not receive or enforce an age-confirmation value and does not independently verify a user's age. Do not describe the current system as verified age assurance or claim that the backend blocks under-18 users based on age.</p>
+    <p>If the operator becomes aware that an account may belong to someone who is not eligible to use the Service, the operator should take appropriate steps consistent with applicable law and the documented privacy-request process. Do not submit another person's identity documents or sensitive age-related information through the question interface.</p>
+  </section>
+
+  <section class="section" id="terms">
+    <h2>5. Terms of Use</h2>
+    <p>By accessing or using StudyAI Pro, you agree to these Terms. If you do not agree, do not use the Service.</p>
+    <ul>
+      <li>Use the Service only for lawful educational and other permitted purposes.</li>
+      <li>Do not attempt to disrupt, overload, reverse engineer, exploit or gain unauthorised access to the Service or its infrastructure.</li>
+      <li>Do not bypass authentication, security checks, usage limits or access controls.</li>
+      <li>Do not upload content that infringes another person's rights or that you are not authorised to share.</li>
+      <li>Do not use the Service to facilitate unlawful, harmful or abusive activity.</li>
+      <li>Review and verify generated responses before relying on or sharing them.</li>
+    </ul>
+    <p>We may modify, suspend or discontinue features, or restrict access where reasonably necessary for security, maintenance, legal compliance or prevention of misuse. The Service is provided on an “as available” basis to the extent permitted by law.</p>
+    <p>StudyAI Pro currently has no payment or subscription checkout implemented in the supplied frontend. The advertising area is a placeholder and does not itself activate ads. If paid plans, advertising or other material features are introduced, these Terms and the Privacy Policy should be updated before launch.</p>
+    <p>Nothing in these Terms excludes rights or remedies that cannot lawfully be excluded under applicable law.</p>
+  </section>
+
+  <section class="section" id="ai">
+    <h2>6. AI Disclaimer</h2>
+    <p>StudyAI Pro uses AI-generated responses. AI can make mistakes, misunderstand a question, omit context or provide outdated or misleading information. Responses may be incomplete, may contain incorrect calculations or explanations, and may not be suitable for every learner or situation.</p>
+    <p>Always double-check important information with reliable sources, textbooks, teachers or qualified professionals. Independently verify calculations, facts, citations, quotations, code and explanations. Do not rely on AI output as a substitute for professional advice or as the sole basis for important decisions.</p>
+    <p>StudyAI Pro does not guarantee accuracy, completeness, exam results, grades, availability or uninterrupted access. The AI may refuse or fail to answer some requests, and model availability or output quality may change.</p>
+  </section>
+
+  <section class="section" id="ads">
+    <h2>7. Advertising, cookies and external links</h2>
+    <p>The current supplied frontend contains an advertisement placeholder. It does not establish that AdSense is active. If advertising or analytics technologies are enabled in the future, this section must be updated to explain the providers, cookies or similar technologies, purposes, consent choices and applicable opt-out controls before they are used.</p>
+    <p>The Service may link to third-party websites. We do not control those websites and are not responsible for their content, security or privacy practices. Review their policies before providing information to them.</p>
+  </section>
+
+  <section class="section" id="contact">
+    <h2>8. Operator and contact</h2>
+    <p><strong>Service:</strong> StudyAI Pro</p>
+    <p><strong>Operator:</strong> <span class="placeholder">[Hriday Chandra Roy]</span></p>
+    <p><strong>Privacy contact:</strong> <span class="placeholder">[studyaipro.support@gmail.com]</span></p>
+    <p>Use the contact above for privacy questions, correction requests or account/data deletion requests. Do not publish this page until the placeholders are replaced with accurate details and the contact method is monitored.</p>
+  </section>
+
+  <footer>
+    <p>© 2027 StudyAI Pro. All rights reserved.</p>
+    <p>Last updated: 2 January 2027</p>
+  </footer>
+</main>
+</body>
+</html>
