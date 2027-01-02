@@ -1,0 +1,1381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f3f4a">
+<meta name="description" content="StudyAI Pro - Your Personal AI Study Assistant">
+<title>StudyAI Pro - Premium AI Learning Assistant</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<style>
+:root{
+--bg:#f4f6fc;
+--card:#ffffff;
+--text:#17213b;
+--muted:#68748c;
+--primary:#5145e5;
+--border:#e4e8f2;
+--soft:#eef0ff;
+--shadow:0 8px 30px rgba(30,40,90,.07);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+min-height:100vh;
+transition:.2s;
+}
+
+body.dark{
+--bg:#0c1224;
+--card:#18223a;
+--text:#f1f5ff;
+--muted:#aab6ce;
+--border:#33415f;
+--soft:#29345a;
+--shadow:0 8px 30px rgba(0,0,0,.2);
+}
+
+header{
+background:linear-gradient(125deg,#29228f,#5145e5,#087c79);
+color:white;
+padding:20px 16px 45px;
+}
+
+.topbar{
+max-width:1000px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo{
+width:43px;
+height:43px;
+border-radius:13px;
+background:#ffffff24;
+display:grid;
+place-items:center;
+font-size:25px;
+}
+
+.brand h2{font-size:22px}
+.brand small{font-size:10px;letter-spacing:1px}
+
+.top-actions button{
+background:#ffffff20;
+color:white;
+padding:10px 13px;
+}
+
+.hero{
+max-width:1000px;
+margin:38px auto 0;
+}
+
+.hero h1{
+font-size:clamp(28px,6vw,43px);
+line-height:1.2;
+margin-bottom:12px;
+}
+
+.hero p{
+color:#e0e7ff;
+font-size:14px;
+line-height:1.8;
+}
+
+.container{
+max-width:850px;
+margin:-22px auto 0;
+padding:12px;
+position:relative;
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:18px;
+padding:22px;
+margin-bottom:17px;
+box-shadow:var(--shadow);
+}
+
+.card h2{
+font-size:19px;
+margin-bottom:18px;
+}
+
+.subtitle{
+color:var(--muted);
+font-size:13px;
+line-height:1.7;
+margin-top:-10px;
+margin-bottom:15px;
+}
+
+label{
+display:block;
+font-size:13px;
+font-weight:bold;
+margin:15px 0 7px;
+}
+
+select,input,textarea{
+width:100%;
+padding:13px;
+border:1px solid var(--border);
+border-radius:10px;
+background:var(--card);
+color:var(--text);
+font-size:14px;
+outline:none;
+}
+
+select:focus,input:focus,textarea:focus{
+border-color:var(--primary);
+}
+
+textarea{
+min-height:145px;
+resize:vertical;
+line-height:1.7;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+#marksGroup{display:none}
+
+.primary{
+width:100%;
+padding:15px;
+background:linear-gradient(120deg,#5145e5,#087c79);
+color:white;
+font-size:15px;
+margin-top:18px;
+}
+
+button{
+border:none;
+border-radius:10px;
+padding:12px 15px;
+font-weight:bold;
+font-size:13px;
+cursor:pointer;
+}
+
+button:disabled{
+opacity:.6;
+cursor:not-allowed;
+}
+
+.secondary{
+background:var(--soft);
+color:var(--primary);
+}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:15px;
+}
+
+.actions button{flex:1}
+
+#preview{
+display:none;
+max-width:100%;
+max-height:230px;
+object-fit:contain;
+margin-top:12px;
+border-radius:12px;
+}
+
+.info{
+padding:13px;
+border-radius:10px;
+background:var(--soft);
+color:var(--primary);
+font-size:12px;
+line-height:1.7;
+margin-top:14px;
+}
+
+#message{
+font-size:13px;
+line-height:1.7;
+margin-top:13px;
+overflow-wrap:anywhere;
+}
+
+.answer-card{display:none}
+
+#answer{
+overflow-wrap:anywhere;
+font-size:15px;
+line-height:1.9;
+}
+
+.answer-heading{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:17px;
+}
+
+.answer-icon{
+width:38px;
+height:38px;
+background:var(--soft);
+border-radius:11px;
+display:grid;
+place-items:center;
+}
+
+#answer pre{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:var(--muted);
+font-size:12px;
+line-height:1.8;
+}
+
+@media(max-width:550px){
+.card{padding:17px}
+.grid{grid-template-columns:1fr}
+.hero{margin-top:30px}
+.top-actions button{padding:9px}
+}
+
+#answer p,#answer ul,#answer ol,#answer pre,#answer table,#answer h1,#answer h2,#answer h3{margin:0 0 12px}
+#answer ul,#answer ol{padding-left:22px}
+#answer table{display:block;overflow-x:auto;border-collapse:collapse}
+#answer td,#answer th{border:1px solid var(--border);padding:6px 9px}
+#answer pre{background:var(--soft);padding:12px;border-radius:10px}
+#answer .katex-display{overflow-x:auto;overflow-y:hidden}
+
+/* StudyAI Pro 5.0 authentication and ad placeholder */
+.auth-panel{margin-top:16px;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--soft)}
+.auth-panel h3{font-size:16px;margin-bottom:8px}
+.auth-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.auth-panel input{margin:6px 0}
+.auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.auth-actions button{flex:1}
+.auth-status{font-size:12px;line-height:1.6;margin-top:10px;color:var(--muted)}
+.ad-placeholder{border:1px dashed var(--border);border-radius:12px;padding:14px;text-align:center;color:var(--muted);font-size:12px;margin:16px 0}
+@media(max-width:550px){.auth-row{grid-template-columns:1fr}}
+
+/* Eye-comfort theme */
+:root{--bg:#f4f2ec;--card:#fdfcf8;--text:#25333a;--muted:#5d6b70;--primary:#256660;--border:#dfddd3;--soft:#e7efeb;--shadow:0 6px 20px rgba(40,60,60,.07)}
+body.dark{--bg:#11181b;--card:#1a2327;--text:#e2e8e4;--muted:#a3b1ad;--primary:#86c9bf;--border:#324146;--soft:#243236}
+header{background:linear-gradient(125deg,#1f3f4a,#256660)}
+.primary{background:#256660}
+body,button,input,select,textarea{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif}
+#question{font-size:16px;line-height:1.6;font-weight:400}
+#waitTimer{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px;color:var(--muted);font-size:14px;perspective:300px}
+#waitTimer[hidden]{display:none}
+.glass{display:inline-block;font-size:34px;filter:drop-shadow(3px 5px 3px rgba(0,0,0,.25));animation:flip3d 2s ease-in-out infinite}
+@keyframes flip3d{0%{transform:rotateY(0) rotateZ(0)}50%{transform:rotateY(180deg) rotateZ(0)}100%{transform:rotateY(360deg) rotateZ(180deg)}}
+/* Light design is the default; the theme button gives navy and gold */
+:root{--text:#1e293b;--muted:#526076;--bg:#f8f7f2;--card:#fff}
+body.dark{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#a8b5c8;--primary:#f2c14e;--border:#334155;--soft:#273449}
+body.dark header{background:linear-gradient(125deg,#0b1222,#1e293b);border-bottom:2px solid #f2c14e}
+body.dark .hero h1,body.dark .brand h2,body.dark .card h2{color:#f2c14e}
+body.dark .primary{background:#f2c14e;color:#0f172a}
+#ageGate{display:none;text-align:center}
+#ageGate button{width:100%;margin-top:12px}
+body[data-gate="age"] #ageGate{display:block;max-width:440px;margin:24px auto}
+body[data-gate="age"] main,body[data-gate="age"] .hero,body[data-gate="login"] .hero,body[data-gate="login"] main>:not(#accountCard){display:none!important}
+.icon-bar{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
+.icon-bar button{background:none;border:0;padding:9px;width:42px;height:42px;color:var(--muted);cursor:pointer;border-radius:10px}
+.icon-bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-bar button[aria-pressed="true"]{color:var(--primary);background:var(--soft)}
+.ai-note,#actionNote{font-size:12px;color:var(--muted);margin-top:8px}
+.pw{position:relative}
+.pw input{width:100%;padding-right:52px}
+.pw button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;padding:0;border:0;background:none;font-size:20px;cursor:pointer}
+.pw svg{width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;vertical-align:middle}
+.pw .slash{display:none}
+.pw button[aria-pressed="true"] .slash{display:inline}
+</style>
+</head>
+
+<body data-gate="age">
+<script>try{if(localStorage.getItem("studyai-age18")==="yes")document.body.dataset.gate="login"}catch(e){}</script>
+
+<header>
+
+<div class="topbar">
+
+<div class="brand">
+<div class="logo">🎓</div>
+<div>
+<h2>StudyAI Pro</h2>
+<small>PREMIUM AI LEARNING</small>
+</div>
+</div>
+
+<div class="top-actions">
+<button id="theme">🌙</button>
+</div>
+
+</div>
+
+<div class="hero">
+<h1>Learn Smarter.<br>Achieve More.</h1>
+<p>Your Personal AI Study Assistant.<br>
+Ask questions, solve problems and understand anything.</p>
+</div>
+
+</header>
+
+<section class="card" id="ageGate">
+  <h2>Are you 18 or older?</h2>
+  <p class="subtitle" id="ageText">StudyAI Pro is only for people aged 18 and above.</p>
+  <div id="ageButtons">
+    <button class="primary" type="button" id="ageYes">Yes, I am 18 or older</button>
+    <button class="secondary" type="button" id="ageNo">No, I am under 18</button>
+  </div>
+</section>
+<script>
+(()=>{
+const block=()=>{document.getElementById("ageButtons").hidden=true;document.getElementById("ageText").textContent="Sorry, you must be 18 or older to use StudyAI Pro.";};
+try{if(sessionStorage.getItem("studyai-under18"))block()}catch(e){}
+document.getElementById("ageYes").onclick=()=>{
+try{localStorage.setItem("studyai-age18","yes")}catch(e){}
+document.body.dataset.gate=window.studyAiSignedIn?"app":"login";
+};
+document.getElementById("ageNo").onclick=()=>{
+try{sessionStorage.setItem("studyai-under18","1")}catch(e){}
+block();
+};
+})();
+</script>
+
+<main class="container">
+
+<section class="card" id="accountCard">
+  <h2>👤 StudyAI Pro Account</h2>
+  <p class="subtitle">Sign in to use your StudyAI Pro account across supported devices.</p>
+  <div class="auth-panel">
+    <div id="signedOutPanel">
+      <div class="auth-row">
+        <div>
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="authPassword">Password</label>
+          <div class="pw"><input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"><button type="button" id="togglePw" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div><script>document.getElementById("togglePw").onclick=function(){const i=document.getElementById("authPassword"),show=i.type==="password";i.type=show?"text":"password";this.setAttribute("aria-pressed",show);this.setAttribute("aria-label",show?"Hide password":"Show password");};</script>
+        </div>
+      </div>
+      <div class="auth-actions">
+        <button class="primary" type="button" id="emailSignIn">Sign in</button>
+        <button class="secondary" type="button" id="emailSignUp">Create account</button>
+      </div>
+      <div class="auth-actions">
+        <button class="secondary" type="button" id="googleSignIn">Continue with Google</button>
+        <button class="secondary" type="button" id="resetPassword">Forgot password?</button>
+      </div>
+    </div>
+    <div id="signedInPanel" hidden>
+      <strong id="accountName">Signed in</strong>
+      <p class="auth-status" id="accountEmail"></p>
+      <p class="auth-status" id="planStatus">Plan: Free</p>
+      <div class="auth-actions">
+        <button class="secondary" type="button" id="signOut">Sign out</button>
+      </div>
+    </div>
+    <p class="auth-status" id="authMessage" role="status" aria-live="polite">
+      Checking your sign-in…
+    </p>
+  </div>
+</section>
+
+
+<section class="card">
+
+<h2>✨ AI Study Assistant</h2>
+
+<p class="subtitle">
+Customize your answer and get intelligent educational support.
+</p>
+
+<div class="grid">
+
+<div>
+<label for="subject">📚 Subject</label>
+<select id="subject">
+<option value="Auto" selected>Auto</option>
+<option>Mathematics</option>
+<option>Physics</option>
+<option>Chemistry</option>
+<option>Biology</option>
+<option>English</option>
+<option>Hindi</option>
+<option>Bengali</option>
+<option>History</option>
+<option>Geography</option>
+<option>Computer Science</option>
+<option>General Knowledge</option>
+<option>Other Subjects</option>
+</select>
+</div>
+
+<div>
+<label for="level">🎓 Education Level</label>
+<select id="level">
+<option value="Auto" selected>Auto</option>
+<option>Primary School</option>
+<option>Class 6-8</option>
+<option>Class 9-10</option>
+<option>Class 11-12</option>
+<option>Undergraduate</option>
+<option>Postgraduate</option>
+<option>Competitive Examination</option>
+</select>
+</div>
+
+<div>
+<label for="language">🌐 Answer Language</label>
+<select id="language">
+<option selected>Auto Detect</option>
+<option>Bengali</option>
+<option>English</option>
+<option>Hindi</option>
+<option>Urdu</option>
+<option>Arabic</option>
+<option>French</option>
+<option>Spanish</option>
+<option>German</option>
+<option>Portuguese</option>
+<option>Russian</option>
+<option>Chinese</option>
+<option>Japanese</option>
+<option>Korean</option>
+<option>Nepali</option>
+<option>Sanskrit</option>
+<option>Marathi</option>
+<option>Gujarati</option>
+<option>Punjabi</option>
+<option>Tamil</option>
+<option>Telugu</option>
+<option>Kannada</option>
+<option>Malayalam</option>
+<option>Odia</option>
+<option>Assamese</option>
+<option>Indonesian</option>
+<option>Turkish</option>
+</select>
+</div>
+
+<div>
+<label for="format">📝 Answer Format</label>
+<select id="format">
+<option value="Auto">Auto</option>
+<option value="Short Answer">Short Answer</option>
+<option value="Detailed Answer">Detailed Answer</option>
+<option value="Step-by-Step">Step-by-Step</option>
+<option value="Exam Answer">Exam Answer</option>
+<option value="MCQ">MCQ</option>
+<option value="Table">Table</option>
+<option value="Bullet Points">Bullet Points</option>
+<option value="Notes">Notes</option>
+<option value="Formula / Math">Formula / Math</option>
+<option value="Code">Code</option>
+</select>
+</div>
+
+</div>
+
+<div id="marksGroup">
+<label for="marks">🎯 Exam Marks</label>
+<select id="marks">
+<option value="1">1 Mark</option>
+<option value="2">2 Marks</option>
+<option value="5" selected>5 Marks</option>
+<option value="10">10 Marks</option>
+</select>
+</div>
+
+<label for="mode">🧠 Study Tool</label>
+<select id="mode">
+<option value="chat">AI Chat</option>
+<option value="solve">Step-by-step Solver</option>
+<option value="exam">Exam Preparation</option>
+<option value="quiz">Quiz Generator</option>
+<option value="summarize">Notes Summarizer</option>
+</select>
+
+<label for="question">✍️ Your Question</label>
+
+<textarea id="question"
+placeholder="Type your question here..."></textarea>
+
+<label for="image">📷 Upload Question Image</label>
+
+<input type="file" id="image"
+accept="image/jpeg,image/png,image/webp">
+
+<img id="preview" alt="Question preview">
+
+<button class="primary" id="solve">
+✨ Generate AI Answer
+</button>
+
+<div id="waitTimer" hidden><span class="glass" aria-hidden="true">⏳</span><span>Generating… <b id="waitSeconds">0</b> s</span></div>
+
+<div id="turnstileBox"></div>
+
+<div id="message" role="status" aria-live="polite"></div>
+
+<div class="info">
+💡 Tip: Choose your subject, education level, language and answer format for a more relevant response.
+</div>
+
+</section>
+
+<section class="card answer-card" id="answerCard">
+
+<div class="answer-heading">
+<div class="answer-icon">🤖</div>
+<div>
+<h2 style="margin:0">StudyAI Pro Answer</h2>
+<small style="color:var(--muted)">Your AI-generated solution</small>
+</div>
+</div>
+
+<div id="answer"></div>
+
+<div class="icon-bar">
+<button type="button" id="copy" aria-label="Copy" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="13" height="13" rx="3"/><path d="M8 16v2a3 3 0 0 0 3 3h7a3 3 0 0 0 3-3v-7a3 3 0 0 0-3-3h-2"/></svg></button>
+<button type="button" id="share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg></button>
+<button type="button" id="speak" aria-label="Read aloud" title="Read aloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button>
+<button type="button" id="like" aria-label="Good answer" title="Good answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-7c2 0 3 1 3 3l-1 3h6a2 2 0 0 1 2 2.5l-2 8A2 2 0 0 1 17 21H7"/></svg></button>
+<button type="button" id="dislike" aria-label="Bad answer" title="Bad answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14V3H3v11zM7 14l4 7c2 0 3-1 3-3l-1-3h6a2 2 0 0 0 2-2.5l-2-8A2 2 0 0 0 17 3H7"/></svg></button>
+<button type="button" id="again" aria-label="Regenerate" title="Regenerate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11A8 8 0 0 0 6 6L4 8M4 3v5h5M4 13a8 8 0 0 0 14 5l2-2M20 21v-5h-5"/></svg></button>
+<button type="button" id="clearAnswer" aria-label="Clear" title="Clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></button>
+</div>
+<div id="actionNote" role="status"></div>
+<p class="ai-note">StudyAI Pro is AI and can make mistakes.</p>
+
+</section>
+
+<section class="card">
+<h2>🕘 Recent answers</h2>
+<div id="history"></div>
+</section>
+
+
+<section class="card" id="learningResources" hidden>
+  <h2>📚 Learning Resources</h2>
+  <p class="subtitle">Original study guides and learning resources will appear here.</p>
+  <!-- AdSense placement: activate only after AdSense approval and insertion of your own publisher/slot IDs.
+       Do not place ads beside interactive AI chat controls or private account content. -->
+  <div class="ad-placeholder" id="adSlot">
+    Advertisement space — available only after Google AdSense approval.
+  </div>
+</section>
+
+<section class="card">
+
+<h2>⚙️ Settings</h2>
+
+<div class="actions">
+<button class="secondary" id="clear">Clear Question</button>
+<button class="secondary" id="reset">Reset Settings</button>
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>⭐ About StudyAI Pro</h2>
+
+<p style="font-size:14px;line-height:1.9;color:var(--muted)">
+StudyAI Pro is your personal AI-powered learning assistant.
+Get educational explanations, exam-oriented answers,
+step-by-step solutions and study notes across multiple
+subjects and languages.
+</p>
+
+</section>
+
+</main>
+
+<footer>
+<strong>StudyAI Pro</strong> -<br>
+PREMIUM AI LEARNING<br>
+<a href="policies.html#about">About Us</a> ·
+<a href="policies.html#contact">Contact Us</a> ·
+<a href="policies.html#privacy">Privacy Policy</a> ·
+<a href="policies.html#terms">Terms &amp; Conditions</a> ·
+<a href="policies.html#refund">Refund &amp; Cancellation</a> ·
+<a href="policies.html#pricing">Pricing</a><br>
+© 2027 StudyAI Pro. All Rights Reserved.
+</footer>
+
+<script>
+
+"use strict";
+
+const API_BASE =
+"https://studyai-gemini.hridayroy1002.workers.dev/api/";
+
+// Paste the Turnstile SITE key here (public). Empty means off.
+const TURNSTILE_SITE_KEY = "0x4AAAAAAHKz-Lmp0kW_SxGT";
+
+const $ = id => document.getElementById(id);
+
+const question = $("question");
+const message = $("message");
+const imageInput = $("image");
+const preview = $("preview");
+const answer = $("answer");
+const answerCard = $("answerCard");
+const solveButton = $("solve");
+
+let selectedFile = null;
+let previewURL = null;
+let controller = null;
+let rawAnswer = "";
+const chatTurns=[];
+window.studyAiResetChat=()=>{chatTurns.length=0;};
+
+const store={
+get(k){try{return localStorage.getItem("studyai-"+k)}catch(e){return null}},
+set(k,v){try{localStorage.setItem("studyai-"+k,v)}catch(e){}}
+};
+const FIELDS=["mode","subject","level","language","format","marks","question"];
+
+function deviceId(){
+let id=store.get("device");
+if(!id){
+id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+store.set("device",id);
+}
+return id;
+}
+
+// The check starts when the page opens, so a token is usually ready before the first tap.
+let widget=null,token=null,waiter=null,tokenUsed=false,loadFailed=false;
+
+function failWaiter(){
+if(waiter){waiter.fail(new Error("Human verification failed. Reload the page."));waiter=null;}
+}
+
+function startWidget(){
+widget=turnstile.render("#turnstileBox",{
+sitekey:TURNSTILE_SITE_KEY,
+appearance:"interaction-only",
+callback:t=>{
+if(waiter){tokenUsed=true;waiter.done(t);waiter=null;}
+else token=t;
+},
+"expired-callback":()=>{token=null;turnstile.reset(widget);},
+"error-callback":()=>{token=null;failWaiter();}
+});
+}
+
+// A token works only once, so prepare the next one after each request.
+function refreshToken(){
+if(tokenUsed&&widget!==null){tokenUsed=false;turnstile.reset(widget);}
+}
+
+if(TURNSTILE_SITE_KEY){
+const script=document.createElement("script");
+script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+script.onload=startWidget;
+script.onerror=()=>{loadFailed=true;failWaiter();};
+document.head.append(script);
+}
+
+function turnstileToken(signal){
+return new Promise((done,fail)=>{
+if(loadFailed){fail(new Error("Verification could not load. Reload the page."));return;}
+if(token){const t=token;token=null;tokenUsed=true;done(t);return;}
+waiter={done,fail};
+signal.addEventListener("abort",failWaiter,{once:true});
+refreshToken();
+});
+}
+
+function renderAnswer(text){
+rawAnswer=text;
+if(!window.marked||!window.DOMPurify){answer.style.whiteSpace="pre-wrap";answer.textContent=text;return;}
+const math=[];
+const safe=text.replace(/(```[\s\S]*?```|`[^`\n]*`)|(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$[^$\n]+?\$)/g,
+(m,code)=>code?m:"@@M"+(math.push(m)-1)+"@@");
+const html=marked.parse(safe).replace(/@@M(\d+)@@/g,(m,i)=>math[i].replace(/&/g,"&amp;").replace(/</g,"&lt;"));
+answer.innerHTML=DOMPurify.sanitize(html);
+if(window.renderMathInElement)renderMathInElement(answer,{throwOnError:false,delimiters:[
+{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},
+{left:"\\(",right:"\\)",display:false},{left:"$",right:"$",display:false}]});
+}
+
+function plainText(t){
+return t.split(/(```[\s\S]*?```)/).map((p,i)=>{
+if(i%2)return p.replace(/^```.*\n?|```$/g,"");
+p=p.replace(/\$\$|\\\[|\\\]|\\\(|\\\)/g,"").replace(/\$([^$\n]+)\$/g,"$1");
+for(let n=0;n<3;n++)p=p.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g,"($1)/($2)").replace(/\\sqrt\{([^{}]*)\}/g,"√($1)");
+p=p.replace(/\\(?:text|mathrm|mathbf)\{([^{}]*)\}/g,"$1")
+.replace(/\\(?:rightarrow|longrightarrow|to)(?![a-zA-Z])/g,"→")
+.replace(/(?<=[A-Z][a-z]?|\))_(?:\{(\d+)\}|(\d))/g,(m,a,b)=>(a||b).replace(/\d/g,d=>"₀₁₂₃₄₅₆₇₈₉"[d]));
+return p.replace(/\\times/g,"×").replace(/\\div/g,"÷").replace(/\\pm/g,"±").replace(/\\cdot/g,"·")
+.replace(/^#{1,6}\s+/gm,"").replace(/^\s*---+\s*$/gm,"").replace(/\*\*([^*\n]+)\*\*/g,"$1").replace(/`([^`\n]+)`/g,"$1");
+}).join("").replace(/\n{3,}/g,"\n\n").trim();
+}
+
+let waitTick=null;
+function showWait(on){
+clearInterval(waitTick);
+$("waitTimer").hidden=!on;
+if(!on)return;
+const from=Date.now();
+$("waitSeconds").textContent="0";
+waitTick=setInterval(()=>{$("waitSeconds").textContent=Math.floor((Date.now()-from)/1000);},1000);
+}
+
+function stopRequest(){
+showWait(false);
+if(controller){controller.abort("user");controller=null;}
+solveButton.disabled=false;
+solveButton.textContent="✨ Generate AI Answer";
+}
+
+function hideAnswer(){
+stopRequest();
+chatTurns.length=0;
+rawAnswer="";
+answer.textContent="";
+answerCard.style.display="none";
+message.textContent="";
+}
+
+function showMessage(text,success=false){
+
+message.textContent=text;
+
+message.style.color=success
+?"#16803c":"#dc3545";
+
+}
+
+const isTool=()=>["quiz","summarize"].includes($("mode").value);
+
+function updateFields(){
+$("format").parentElement.style.display=isTool()?"none":"";
+$("marksGroup").style.display=
+!isTool()&&$("format").value==="Exam Answer"?"block":"none";
+}
+
+$("format").addEventListener("change",updateFields);
+$("mode").addEventListener("change",updateFields);
+
+async function shrink(file){
+try{
+const img=await createImageBitmap(file);
+const k=Math.min(1,1600/Math.max(img.width,img.height));
+if(k===1&&file.size<=1024*1024)return file;
+const c=document.createElement("canvas");
+c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+const x=c.getContext("2d");
+x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+x.drawImage(img,0,0,c.width,c.height);
+const b=await new Promise(done=>c.toBlob(done,"image/jpeg",.85));
+return b||file;
+}catch(e){return file}
+}
+
+let pick=0;
+imageInput.addEventListener("change",async()=>{
+
+const mine=++pick;
+selectedFile=null;
+solveButton.disabled=!!controller;
+let file=imageInput.files[0];
+if(file&&["image/jpeg","image/png","image/webp"].includes(file.type)){
+solveButton.disabled=true;
+file=await shrink(file);
+if(mine!==pick||!imageInput.value)return;
+solveButton.disabled=!!controller;
+}
+
+if(!file){
+selectedFile=null;
+preview.style.display="none";
+return;
+}
+
+const allowed=[
+"image/jpeg",
+"image/png",
+"image/webp"
+];
+
+if(!allowed.includes(file.type) ||
+file.size>3.5*1024*1024){
+
+showMessage("Please select JPEG, PNG or WEBP image up to 3.5 MB.");
+
+imageInput.value="";
+selectedFile=null;
+preview.style.display="none";
+return;
+
+}
+
+selectedFile=file;
+
+if(previewURL){
+URL.revokeObjectURL(previewURL);
+}
+
+previewURL=URL.createObjectURL(file);
+preview.src=previewURL;
+preview.style.display="block";
+
+message.textContent="";
+
+});
+
+function fileToBase64(file){
+
+return new Promise((resolve,reject)=>{
+
+const reader=new FileReader();
+
+reader.onload=()=>{
+resolve(String(reader.result).split(",")[1]);
+};
+
+reader.onerror=()=>{
+reject(new Error("Unable to read image."));
+};
+
+reader.readAsDataURL(file);
+
+});
+
+}
+
+function createInstructions(format,marks){
+
+const prompts={
+
+"Auto":
+"Automatically choose the most suitable format.",
+
+"Short Answer":
+"Give a short, accurate and direct answer.",
+
+"Detailed Answer":
+"Provide a detailed, well-structured explanation with examples.",
+
+"Step-by-Step":
+"Explain the solution step by step with clear reasoning.",
+
+"Exam Answer":
+"Write an exam-oriented answer suitable for exactly "+marks+
+" marks. Use appropriate length, headings and important points.",
+
+"MCQ":
+"If asked to solve an MCQ, give the correct option and explanation. If asked to create MCQs, provide four options and mark the correct answer.",
+
+"Table":
+"Present information in a well-organized table whenever suitable.",
+
+"Bullet Points":
+"Organize the answer into clear bullet points.",
+
+"Notes":
+"Create structured study notes with headings, definitions and key points.",
+
+"Formula / Math":
+"Focus on formulas, equations, calculations and mathematical explanations.",
+
+"Code":
+"Provide accurate, readable code and a short explanation."
+
+};
+
+return prompts[format]||prompts.Auto;
+
+}
+
+$("solve").addEventListener("click",async()=>{
+
+const text=question.value.trim();
+
+if(!text&&!selectedFile){
+showMessage("Please enter a question or upload an image.");
+return;
+}
+
+const mode=$("mode").value;
+if(selectedFile&&mode!=="chat"&&mode!=="solve"){
+showMessage("Images work only with AI Chat and Step-by-step Solver.");
+return;
+}
+
+solveButton.disabled=true;
+solveButton.textContent="⏳ Generating...";
+
+showMessage("StudyAI Pro is preparing your answer...",true);
+
+answerCard.style.display="block";
+rawAnswer="";
+answer.textContent="Please wait. AI is thinking...";
+const mine=controller=new AbortController();
+const started=Date.now();
+let verifyMs=0;
+showWait(true);
+const timer=setTimeout(()=>mine.abort("timeout"),130000);
+const slow=setTimeout(()=>showMessage("Still working on your answer. It is taking a little longer, so please don't refresh. ⏳",true),12000);
+
+try{
+
+const subject=$("subject").value;
+const level=$("level").value;
+const language=$("language").value;
+const format=isTool()?"Auto":$("format").value;
+const marks=$("marks").value;
+
+let imageData=null;
+
+if(selectedFile){
+imageData=await fileToBase64(selectedFile);
+}
+
+const payload={
+
+message:
+
+(subject==="Auto"?"":"Subject: "+subject+"\n")+
+(level==="Auto"?"":"Education Level: "+level+"\n")+
+"Answer Language: "+language+
+(isTool()?"":
+"\nAnswer Format: "+format+
+"\nInstructions: "+createInstructions(format,marks)+
+(format==="Exam Answer"?"\nMarks: "+marks:""))+
+"\n"+(mode==="quiz"?"Quiz Topic":mode==="summarize"?"Notes to Summarize":"Student Question")+
+": "+(text||"Solve the uploaded question.")+
+"\n\nRespond in the requested language. Give educationally appropriate, accurate answers.",
+
+subject:subject==="Auto"?"Other Subjects":subject,
+language:language,
+educationLevel:level==="Auto"?undefined:level,
+answerFormat:format,
+marks:format==="Exam Answer"?Number(marks):null,
+
+...(selectedFile?{
+image:{
+mimeType:selectedFile.type,
+data:imageData
+}
+}:{})
+
+};
+
+if(mode==="chat")payload.history=chatTurns.slice(-12);
+
+let result;
+
+for(let attempt=1;;attempt++){
+
+const headers={
+"Content-Type":"application/json",
+"X-Device-Id":deviceId()
+};
+if(typeof window.studyAiGetToken!=="function"){
+  throw new Error("Authentication is not ready. Please sign in and reload.");
+}
+const idToken=await window.studyAiGetToken();
+if(!idToken) throw new Error("Please sign in to use StudyAI Pro.");
+headers.Authorization="Bearer "+idToken;
+const verifyStart=Date.now();
+if(TURNSTILE_SITE_KEY)headers["X-Turnstile-Token"]=await turnstileToken(mine.signal);
+verifyMs+=Date.now()-verifyStart;
+
+const response=await fetch(API_BASE+mode,{
+
+method:"POST",
+signal:mine.signal,
+
+headers,
+
+body:JSON.stringify(payload)
+
+});
+
+
+try{
+result=await response.json();
+}catch(e){
+throw new Error("Invalid server response.");
+}
+
+if(response.ok&&result.success)break;
+
+const why=String(result.error||"AI service unavailable.");
+const bothFailed=/Both AI models/i.test(why);
+if(bothFailed?attempt>=2:attempt>=4||!/high demand|overloaded|try again later|\b503\b/i.test(why))
+throw new Error(bothFailed?"The AI is very busy right now. Please wait a minute and tap Generate again. 😊":why);
+showMessage("The AI is busy. Trying again...",true);
+await new Promise((done,fail)=>{
+const t=setTimeout(done,attempt*3000);
+mine.signal.addEventListener("abort",()=>{clearTimeout(t);fail(new Error("stopped"))},{once:true});
+});
+
+}
+
+
+
+if(typeof result.answer!=="string"||
+!result.answer.trim()){
+throw new Error("Empty AI response.");
+}
+
+if(mine.signal.aborted)return;
+renderAnswer(result.answer);
+saveHistory(text||"Image question",result.answer);
+if(mode==="chat")chatTurns.push({role:"user",text:text||"Image question"},{role:"model",text:result.answer});
+
+showMessage("✅ Your answer is ready!",true);
+
+}catch(error){
+
+if(mine.signal.reason==="user")return;
+answer.textContent="";
+answerCard.style.display="none";
+showMessage(mine.signal.aborted
+?"The server took too long. Please try again."
+:/524|timed? ?out|not valid JSON|Invalid server/i.test(error.message)
+?"The AI server is busy or too slow right now. Tap Generate to try again."
+:/Failed to fetch|NetworkError|Load failed/i.test(error.message)
+?"Please check your internet connection and tap Generate again."
+:error.message);
+
+}finally{
+
+clearTimeout(timer);
+clearTimeout(slow);
+refreshToken();
+if(controller===mine)stopRequest();
+
+}
+
+});
+
+$("copy").addEventListener("click",async()=>{
+
+try{
+
+if(!rawAnswer){
+throw new Error("No answer to copy.");
+}
+
+await navigator.clipboard.writeText(plainText(rawAnswer));
+
+showMessage("Answer copied successfully!",true);
+
+}catch(error){
+
+showMessage("Copy unavailable. Please select and copy manually.");
+
+}
+
+});
+
+const note=t=>{$("actionNote").textContent=t;};
+$("copy").addEventListener("click",()=>setTimeout(()=>note(message.textContent),100));
+$("share").addEventListener("click",async()=>{
+if(!rawAnswer)return;
+const text=plainText(rawAnswer);
+try{
+if(navigator.share)await navigator.share({title:"StudyAI Pro",text});
+else{await navigator.clipboard.writeText(text);note("Copied. You can paste it to share.");}
+}catch(e){if(e.name!=="AbortError")note("Sharing is not available here.");}
+});
+$("speak").addEventListener("click",()=>{
+const tts=window.speechSynthesis;
+if(!tts)return note("Read aloud is not available in this browser.");
+if(tts.speaking){tts.cancel();return;}
+if(!rawAnswer)return;
+const u=new SpeechSynthesisUtterance(plainText(rawAnswer));
+u.lang=/[\u0980-\u09FF]/.test(rawAnswer)?"bn-IN":/[\u0900-\u097F]/.test(rawAnswer)?"hi-IN":"en-IN";
+tts.speak(u);
+});
+for(const id of ["like","dislike"])$(id).addEventListener("click",()=>{
+const on=$(id).getAttribute("aria-pressed")!=="true";
+$("like").setAttribute("aria-pressed","false");$("dislike").setAttribute("aria-pressed","false");
+$(id).setAttribute("aria-pressed",String(on));
+});
+const resetActions=()=>{
+window.speechSynthesis?.cancel();note("");
+$("like").setAttribute("aria-pressed","false");$("dislike").setAttribute("aria-pressed","false");
+};
+$("solve").addEventListener("click",resetActions);
+$("clearAnswer").addEventListener("click",resetActions);
+$("again").addEventListener("click",()=>{$("solve").click();$("message").scrollIntoView({block:"center"});});
+
+$("clearAnswer").addEventListener("click",hideAnswer);
+
+function clearQuestion(){
+
+question.value="";
+store.set("question","");
+imageInput.value="";
+selectedFile=null;
+pick++;
+solveButton.disabled=!!controller;
+
+preview.style.display="none";
+
+if(previewURL){
+URL.revokeObjectURL(previewURL);
+previewURL=null;
+}
+
+message.textContent="";
+
+}
+
+$("clear").addEventListener("click",clearQuestion);
+
+$("reset").addEventListener("click",()=>{
+
+$("mode").value="chat";
+$("subject").value="Auto";
+$("level").value="Auto";
+$("language").value="Auto Detect";
+$("format").value="Auto";
+$("marks").value="5";
+
+clearQuestion();
+hideAnswer();
+updateFields();
+FIELDS.forEach(k=>store.set(k,$(k).value));
+
+});
+
+$("theme").addEventListener("click",()=>{
+
+document.body.classList.toggle("dark");
+
+const dark=document.body.classList.contains("dark");
+
+$("theme").textContent=dark?"☀️":"🌙";
+store.set("theme2",dark?"dark":"light");
+
+});
+
+for(const k of FIELDS){
+const v=store.get(k);
+if(v!==null)$(k).value=v;
+$(k).addEventListener(k==="question"?"input":"change",()=>store.set(k,$(k).value));
+}
+updateFields();
+if(store.get("theme2")==="dark")$("theme").click();
+
+function loadHistory(){
+try{const h=JSON.parse(store.get("history"));return Array.isArray(h)?h:[]}catch(e){return []}
+}
+function showHistory(){
+const box=$("history");
+box.textContent="";
+const list=loadHistory();
+if(!list.length){box.textContent="Your last 10 answers will appear here.";return;}
+for(const item of list){
+const b=document.createElement("button");
+b.className="secondary";
+b.style.cssText="display:block;width:100%;text-align:left;margin-bottom:8px";
+b.textContent=item.q.slice(0,70);
+b.onclick=()=>{stopRequest();answerCard.style.display="block";renderAnswer(item.a);message.textContent="";answerCard.scrollIntoView();};
+box.append(b);
+}
+const del=document.createElement("button");
+del.textContent="Delete history";
+del.onclick=()=>{store.set("history","[]");showHistory();};
+box.append(del);
+}
+function saveHistory(q,a){
+store.set("history",JSON.stringify([{q,a},...loadHistory()].slice(0,10)));
+showHistory();
+}
+showHistory();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut, sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+/*
+  REQUIRED SETUP:
+  1. Create a Firebase project.
+  2. Register a Web App and paste its config below.
+  3. Enable Email/Password and Google providers in Firebase Authentication.
+  4. Add your GitHub Pages hostname to Authentication > Settings > Authorized domains.
+  Firebase web config values are public identifiers, not server secrets.
+*/
+const firebaseConfig = {
+  apiKey: "AIzaSyDgszep4-mKW6HxuKCotObIUJHifvJ1Urk",
+  authDomain: "studyai-f91a2.firebaseapp.com",
+  projectId: "studyai-f91a2",
+  appId: "1:868391935429:web:4563c2df6019d003cfbfac"
+};
+
+const authMessage = document.getElementById("authMessage");
+const signedOutPanel = document.getElementById("signedOutPanel");
+const signedInPanel = document.getElementById("signedInPanel");
+const setAuthMessage = (message, ok=false) => {
+  authMessage.textContent = message;
+  authMessage.style.color = ok ? "#16803c" : "#dc3545";
+};
+
+const friendly = (error, fallback) => ({
+  "auth/invalid-credential": "Wrong email or password. Please try again.",
+  "auth/invalid-email": "Please enter a valid email address.",
+  "auth/missing-password": "Please enter your password.",
+  "auth/email-already-in-use": "This email already has an account. Tap Sign in.",
+  "auth/popup-blocked": "Please allow pop-ups, or open this site in Chrome.",
+  "auth/popup-closed-by-user": "Sign-in was cancelled. Tap again when ready.",
+  "auth/network-request-failed": "Please check your internet connection.",
+  "auth/too-many-requests": "Too many tries. Please wait a few minutes."
+}[error.code] || fallback + " (" + (error.code || error.message) + ")");
+
+let auth = null;
+let authReady = false;
+let currentUser = null;
+
+const configReady = Object.values(firebaseConfig).every(
+  value => typeof value === "string" &&
+    value.length > 0 &&
+    !value.startsWith("REPLACE_")
+);
+
+window.studyAiGetToken = async () => {
+  if (!authReady || !currentUser) return null;
+  return await currentUser.getIdToken();
+};
+
+function showAccount(user) {
+  currentUser = user || null;
+  window.studyAiSignedIn = !!user;
+  if (document.body.dataset.gate !== "age") document.body.dataset.gate = user ? "app" : "login";
+  signedOutPanel.hidden = !!user;
+  signedInPanel.hidden = !user;
+  if (user) {
+    document.getElementById("accountName").textContent =
+      user.displayName || "StudyAI Pro learner";
+    document.getElementById("accountEmail").textContent = user.email || "";
+    document.getElementById("planStatus").textContent = "Plan: Free";
+    setAuthMessage("Signed in. Your AI requests will be verified by the StudyAI Pro server.", true);
+    user.getIdToken().then(token => fetch(window.studyAiApiBase + "me", {
+      headers: { Authorization: "Bearer " + token }
+    })).catch(() => {});
+  } else {
+    setAuthMessage("Sign in or create an account to use StudyAI Pro.");
+  }
+}
+
+if (!configReady) {
+  setAuthMessage("Setup needed: add your Firebase Web App configuration in this file, then redeploy.");
+  signedOutPanel.hidden = false;
+  signedInPanel.hidden = true;
+} else {
+  try {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    authReady = true;
+    window.studyAiApiBase = "https://studyai-gemini.hridayroy1002.workers.dev/api/";
+    onAuthStateChanged(auth, user => showAccount(user));
+  } catch (error) {
+    setAuthMessage("Firebase could not start. Check the Firebase configuration.");
+  }
+}
+
+document.getElementById("emailSignIn").addEventListener("click", async () => {
+  if (!auth) return setAuthMessage("Complete Firebase setup first.");
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch (error) {
+    setAuthMessage(friendly(error, "Email sign-in failed."));
+  }
+});
+
+document.getElementById("emailSignUp").addEventListener("click", async () => {
+  if (!auth) return setAuthMessage("Complete Firebase setup first.");
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  if (password.length < 8) return setAuthMessage("Use a password with at least 8 characters.");
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    setAuthMessage("Account created. You are signed in.", true);
+  } catch (error) {
+    setAuthMessage(friendly(error, "Account creation failed."));
+  }
+});
+
+document.getElementById("googleSignIn").addEventListener("click", async () => {
+  if (!auth) return setAuthMessage("Complete Firebase setup first.");
+  try {
+    await signInWithPopup(auth, new GoogleAuthProvider());
+  } catch (error) {
+    setAuthMessage(friendly(error, "Google sign-in failed. On some mobile browsers, allow pop-ups."));
+  }
+});
+
+document.getElementById("resetPassword").addEventListener("click", async () => {
+  if (!auth) return;
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) return setAuthMessage("Type your email above first.");
+  try {
+    await sendPasswordResetEmail(auth, email);
+    setAuthMessage("If this email has an account, a reset link has been sent.", true);
+  } catch (error) {
+    setAuthMessage(friendly(error, "Could not send the reset email."));
+  }
+});
+
+document.getElementById("signOut").addEventListener("click", async () => {
+  if (!auth) return;
+  window.studyAiResetChat?.();
+  try { await signOut(auth); }
+  catch (error) { setAuthMessage("Sign-out failed. Please try again."); }
+});
+</script>
+
+</body>
+</html>
