@@ -598,14 +598,11 @@ accept="image/jpeg,image/png,image/webp">
 </section>
 
 
-<section class="card" id="learningResources" hidden>
+<section class="card" id="learningResources">
   <h2>📚 Learning Resources</h2>
-  <p class="subtitle">Original study guides and learning resources will appear here.</p>
-  <!-- AdSense placement: activate only after AdSense approval and insertion of your own publisher/slot IDs.
-       Do not place ads beside interactive AI chat controls or private account content. -->
-  <div class="ad-placeholder" id="adSlot">
-    Advertisement space — available only after Google AdSense approval.
-  </div>
+  <p class="subtitle">Free, original study notes with clear explanations, examples and practice questions.</p>
+  <p style="line-height:1.8;margin:12px 0">Explore concise guides in Mathematics, Science and English. Each guide is written to help learners understand the topic, not just memorise an answer.</p>
+  <p><a href="Learning-Resources.html" style="color:var(--primary);font-weight:700">Explore study guides and practice questions →</a></p>
 </section>
 
 <section class="card">
@@ -639,6 +636,7 @@ subjects and languages.
   PREMIUM AI LEARNING<br>
 
   <a href="index.html#about">About Us</a> ·
+  <a href="Learning-Resources.html">Learning Resources</a> ·
   <a href="StudyAI-Pro-Policies.html#privacy">Privacy Policy</a> ·
   <a href="StudyAI-Pro-Policies.html#terms">Terms of Use</a> ·
   <a href="StudyAI-Pro-Policies.html#ai">AI Disclaimer</a> ·
@@ -1733,6 +1731,11 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 const reset=$("reset");if(!reset)return;
 const b=document.createElement("button");b.type="button";b.className="secondary";b.id="wipe";b.textContent="🧹 Delete my data on this device";
 reset.parentElement.append(b);
+const note=document.createElement("p");
+note.id="wipe-note";
+note.textContent="Deletes locally stored study data from this device only. It does not delete your account or server-side data.";
+note.style.cssText="font-size:12px;line-height:1.5;color:var(--muted,#777);margin:6px 0 0";
+b.insertAdjacentElement("afterend",note);
 b.onclick=()=>{
 if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again to delete chats, history and scores";setTimeout(()=>{delete b.dataset.sure;b.textContent="🧹 Delete my data on this device";},5000);return;}
 try{for(const k of ["chats","history","scores","mistakes","streak","question"])localStorage.removeItem("studyai-"+k);}catch(e){}
